@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como eu lideraria o Social da Shopee</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#EE4D2D;--orange-dk:#CC3A1F;--orange-lt:#FF6B47;
+  --orange-bg:#FFF4F0;--orange-pale:#F9DBCF;
+  --white:#fff;--gray-50:#F5F5F5;--gray-100:#EEEEEE;
+  --gray-200:#E0E0E0;--gray-400:#BDBDBD;--text:#222;
+  --text2:#555;--text3:#888;--border:#E8E8E8;
+  --shadow:0 2px 12px rgba(0,0,0,.09);
+  --shadow-lg:0 6px 32px rgba(0,0,0,.13);
+  --shadow-o:0 4px 20px rgba(238,77,45,.22);
+  --r:6px;--r-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--text);font-size:14px;line-height:1.55;overflow-x:hidden}
+
+/* ===== LOADING ===== */
+#loading{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease}
+#loading.out{opacity:0;pointer-events:none}
+.ld-logo{display:flex;align-items:center;gap:10px}
+.ld-icon{width:46px;height:46px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;animation:ldpulse 1.2s ease infinite}
+@keyframes ldpulse{0%,100%{box-shadow:0 0 0 0 rgba(238,77,45,.4)}60%{box-shadow:0 0 0 14px rgba(238,77,45,0)}}
+.ld-name{font-size:22px;font-weight:800;font-style:italic;color:var(--text)}
+.ld-name span{color:var(--orange)}
+.ld-bar{width:220px;height:3px;background:var(--gray-100);border-radius:3px;overflow:hidden}
+.ld-fill{height:100%;background:var(--orange);border-radius:3px;animation:ldfill 2.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ldfill{from{width:0}to{width:100%}}
+.ld-sub{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase}
+
+/* ===== PROMO BAR ===== */
+.promo-bar{background:var(--orange);color:#fff;text-align:center;padding:5px 16px;font-size:11px;font-weight:500}
+.promo-bar a{color:#fff;text-decoration:underline}
+
+/* ===== NAV TOP ===== */
+.nav-top{background:var(--orange);padding:3px 0}
+.nav-top-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:flex-end}
+.ntl{color:rgba(255,255,255,.85);font-size:11px;padding:0 10px;cursor:pointer;border-right:1px solid rgba(255,255,255,.2);line-height:1;transition:color .15s}
+.ntl:last-child{border-right:none}
+.ntl:hover{color:#fff}
+
+/* ===== MAIN NAV ===== */
+.main-nav{background:var(--orange);position:sticky;top:0;z-index:600;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.main-nav-inner{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.shopee-logo{display:flex;align-items:center;gap:7px;cursor:pointer;flex-shrink:0;text-decoration:none}
+.logo-icon{background:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{color:#fff;font-size:21px;font-weight:800;font-style:italic}
+.search-wrap{flex:1;max-width:600px;display:flex;border-radius:4px;overflow:hidden;background:#fff;border:2px solid #fff}
+.search-input{flex:1;border:none;outline:none;padding:8px 14px;font-size:12px;font-family:inherit;color:var(--text)}
+.search-input::placeholder{color:var(--gray-400)}
+.search-btn{background:var(--orange);border:none;color:#fff;padding:0 18px;cursor:pointer;font-size:15px;transition:background .15s}
+.search-btn:hover{background:var(--orange-dk)}
+.nav-icons{display:flex;align-items:center;gap:16px;flex-shrink:0;margin-left:auto}
+.nav-icon-btn{color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:11px;background:none;border:none}
+.cart-badge{position:relative;display:inline-block}
+.badge{position:absolute;top:-5px;right:-7px;background:#fff;color:var(--orange);border-radius:50%;width:15px;height:15px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ===== CAT NAV ===== */
+.cat-nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:500;box-shadow:var(--shadow)}
+.cat-nav-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-item{padding:11px 16px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .18s;flex-shrink:0}
+.cat-item:hover,.cat-item.active{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* ===== PAGES ===== */
+.page{display:none}
+.page.active{display:block}
+.page-wrap{max-width:1200px;margin:0 auto;padding:20px 16px 50px}
+
+/* ===== SHOPEE SECTION ===== */
+.ss{background:#fff;border-radius:var(--r);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.ss-hd{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.ss-title{font-size:16px;font-weight:700;color:var(--orange);display:flex;align-items:center;gap:10px}
+.ss-title::before{content:'';display:block;width:4px;height:20px;background:var(--orange);border-radius:2px;flex-shrink:0}
+.ss-body{padding:20px}
+
+/* ===== LIVE CHIP ===== */
+.live-chip{display:inline-flex;align-items:center;gap:5px;background:#FF3B30;color:#fff;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:700}
+.live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ===== HERO BANNER ===== */
+.hero-banner{background:linear-gradient(135deg,#FF6B35 0%,var(--orange) 50%,#CC2200 100%);overflow:hidden;position:relative}
+.hero-banner-inner{max-width:1200px;margin:0 auto;padding:36px 20px;display:flex;align-items:center;gap:40px}
+.hero-left{flex:1;color:#fff;min-width:0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;margin-bottom:14px;letter-spacing:.05em}
+.hero-h1{font-size:clamp(26px,4vw,46px);font-weight:900;line-height:1.12;margin-bottom:12px;letter-spacing:-.5px}
+.hero-h1 span{background:rgba(255,255,255,.22);border-radius:4px;padding:2px 8px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.88);line-height:1.6;margin-bottom:22px;max-width:440px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--orange);border:none;border-radius:4px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-white:hover{background:#FFF4F0;transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:4px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-outline-w:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.hero-stats{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:300px}
+.h-stat{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:14px 16px}
+.h-stat-num{font-size:24px;font-weight:800;color:#fff}
+.h-stat-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:2px}
+
+/* ===== NOTIF PILLS ===== */
+.notif-stream{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.notif-pill{background:#fff;border-radius:20px;padding:7px 13px;font-size:11px;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow);color:var(--text);opacity:0;transform:translateX(20px);animation:slidepill .4s ease forwards}
+@keyframes slidepill{to{opacity:1;transform:translateX(0)}}
+.notif-pill strong{color:var(--orange)}
+.ndot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ndot-g{background:#00BFA5}
+.ndot-o{background:var(--orange)}
+.ndot-b{background:#2196F3}
+
+/* ===== HOME SUB-TABS ===== */
+.home-tabs{background:#fff;border-bottom:1px solid var(--border);margin-bottom:0}
+.home-tabs-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.home-tabs-inner::-webkit-scrollbar{display:none}
+.htab{padding:13px 20px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .18s;flex-shrink:0}
+.htab:hover{color:var(--orange)}
+.htab.active{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* ===== HOME SUB-PAGES ===== */
+.hsub{display:none}
+.hsub.active{display:block}
+
+/* ===== PRODUCT-STYLE CARDS ===== */
+.prod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+.prod-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.prod-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.prod-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .2s;transform-origin:left}
+.prod-card:hover::after{transform:scaleX(1)}
+.prod-img{width:100%;aspect-ratio:1;background:var(--orange-bg);display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+.prod-badge{position:absolute;top:6px;left:6px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px}
+.prod-body{padding:8px 10px 10px}
+.prod-title{font-size:12px;color:var(--text);margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.prod-price{color:var(--orange);font-size:13px;font-weight:700}
+.prod-sold{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ===== INNER TABS ===== */
+.inner-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.itab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;margin-bottom:-1px}
+.itab:hover{color:var(--orange)}
+.itab.active{color:var(--orange);border-bottom-color:var(--orange);font-weight:700}
+.itab-panel{display:none}
+.itab-panel.show{display:block}
+
+/* ===== METRIC CARDS ===== */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:700px){.metric-grid{grid-template-columns:repeat(2,1fr)}}
+.metric-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.metric-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.metric-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .2s;transform-origin:left}
+.metric-card:hover::after{transform:scaleX(1)}
+.mc-lbl{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500}
+.mc-val{font-size:26px;font-weight:800;color:var(--orange)}
+.mc-sub{font-size:11px;color:#00BFA5;margin-top:3px;font-weight:600}
+.mc-sub.neg{color:#F44336}
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:8px}
+.sp-bar{flex:1;background:var(--orange-pale);border-radius:2px 2px 0 0}
+.sp-bar:last-child{background:var(--orange)}
+
+/* ===== BAR CHART ===== */
+.bar-list{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px;cursor:pointer;padding:5px 8px;border-radius:4px;transition:background .15s}
+.bar-row:hover{background:var(--orange-bg)}
+.bar-label{font-size:12px;color:var(--text2);width:200px;flex-shrink:0;font-weight:500}
+.bar-track{flex:1;height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--orange);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.bar-num{font-size:12px;font-weight:700;color:var(--orange);width:40px;text-align:right}
+
+/* ===== TREND ROWS ===== */
+.trend-list{display:flex;flex-direction:column}
+.trend-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:all .15s}
+.trend-row:last-child{border-bottom:none}
+.trend-row:hover{background:var(--orange-bg)}
+.trend-rank{width:26px;text-align:center;font-size:13px;font-weight:800;color:var(--orange);flex-shrink:0}
+.trend-emoji{font-size:20px;flex-shrink:0}
+.trend-info{flex:1}
+.trend-name{font-size:13px;font-weight:600;color:var(--text)}
+.trend-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.trend-badge{padding:3px 10px;border-radius:2px;font-size:11px;font-weight:700;flex-shrink:0;white-space:nowrap}
+.hot-badge{background:#FFF3E0;color:#E65100}
+.up-badge{background:#E8F5E9;color:#2E7D32}
+.dn-badge{background:#FFEBEE;color:#C62828}
+
+/* ===== INSIGHT CARDS ===== */
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.insight-grid{grid-template-columns:1fr}}
+.insight-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s;background:#fff}
+.insight-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.ic-top{background:var(--orange-bg);padding:18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.ic-icon{width:42px;height:42px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ic-title{font-size:13px;font-weight:700;color:var(--text)}
+.ic-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.ic-body{padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.6}
+.ic-tag{display:inline-flex;background:var(--orange-bg);color:var(--orange);border-radius:2px;padding:2px 8px;font-size:11px;font-weight:600;margin-top:9px}
+
+/* ===== SENTIMENT ===== */
+.sent-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sent-card{flex:1;min-width:150px;border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;cursor:pointer;transition:all .2s;background:#fff}
+.sent-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.sent-pct{font-size:30px;font-weight:800}
+.sent-lbl{font-size:12px;color:var(--text3);margin-top:3px}
+.pos{border-top:3px solid #00BFA5}.pos .sent-pct{color:#00BFA5}
+.neu{border-top:3px solid #FF9800}.neu .sent-pct{color:#FF9800}
+.neg{border-top:3px solid #F44336}.neg .sent-pct{color:#F44336}
+
+/* ===== WORD CLOUD ===== */
+.word-cloud{display:flex;flex-wrap:wrap;gap:8px;padding:16px;background:var(--gray-50);border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px}
+.word-tag{background:#fff;border:1px solid var(--border);border-radius:2px;padding:5px 12px;cursor:pointer;transition:all .15s;font-weight:600;color:var(--text)}
+.word-tag:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ===== COMMENT LIST ===== */
+.comment-list{display:flex;flex-direction:column}
+.comment-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.comment-item:last-child{border-bottom:none}
+.comment-item:hover{background:var(--orange-bg)}
+.com-avatar{width:32px;height:32px;background:var(--orange-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:1px solid var(--orange-pale)}
+.com-user{font-size:11px;font-weight:700;color:var(--orange);margin-bottom:2px}
+.com-text{font-size:13px;color:var(--text);line-height:1.5}
+.com-insight{background:var(--orange-bg);border-left:3px solid var(--orange);border-radius:0 4px 4px 0;padding:7px 12px;margin-top:5px;font-size:11px;color:var(--orange);font-weight:600}
+
+/* ===== FORMULA ===== */
+.formula-flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.formula-chip{background:var(--orange-bg);border:1.5px solid var(--orange-pale);border-radius:var(--r);padding:12px 16px;cursor:pointer;transition:all .2s;text-align:center;flex:1;min-width:100px}
+.formula-chip:hover,.formula-chip.open{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-o)}
+.chip-icon{font-size:22px;margin-bottom:4px;display:block}
+.chip-name{font-size:12px;font-weight:700}
+.formula-plus{font-size:20px;font-weight:300;color:var(--orange);flex-shrink:0}
+.formula-panel{display:none;background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:18px;margin-top:12px;animation:fadeSlide .25s ease}
+.formula-panel.show{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.fp-title{font-size:14px;font-weight:700;color:var(--orange);margin-bottom:7px}
+.fp-body{font-size:13px;color:var(--text);line-height:1.7}
+.fp-kpis{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.fp-kpi{background:var(--orange);color:#fff;border-radius:2px;padding:3px 10px;font-size:11px;font-weight:600}
+
+/* ===== ROADMAP ===== */
+.rm-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.rm-phases{grid-template-columns:1fr}}
+.rm-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s;background:#fff}
+.rm-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.rm-hd{background:var(--orange);color:#fff;padding:11px 14px}
+.rm-num{font-size:10px;font-weight:600;opacity:.85}
+.rm-title{font-size:14px;font-weight:800;margin-top:2px}
+.rm-items{padding:12px;display:flex;flex-direction:column;gap:6px}
+.rm-item{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text);padding:5px 7px;background:var(--gray-50);border-radius:2px}
+.rm-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:4px}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:var(--r-lg);max-width:520px;width:100%;overflow:hidden;box-shadow:0 10px 50px rgba(0,0,0,.2);animation:modalPop .25s ease}
+@keyframes modalPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-hd{background:var(--orange);color:#fff;padding:16px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-tag-lbl{font-size:10px;opacity:.85;margin-bottom:4px;font-weight:600}
+.modal-title{font-size:17px;font-weight:800}
+.modal-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-bd{padding:20px}
+.modal-body{font-size:13px;color:var(--text);line-height:1.75}
+.modal-body strong{color:var(--orange)}
+.modal-kpis{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.mkpi{background:var(--orange-bg);color:var(--orange);border-radius:2px;padding:4px 10px;font-size:11px;font-weight:700}
+
+/* ===== QUOTE HIGHLIGHT ===== */
+.quote-hl{background:var(--orange);color:#fff;border-radius:var(--r);padding:18px 22px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.quote-hl:hover{background:var(--orange-dk);transform:translateY(-1px);box-shadow:var(--shadow-o)}
+.quote-txt{font-size:15px;font-weight:700;line-height:1.5}
+.quote-sub{font-size:11px;opacity:.8;margin-top:5px}
+
+/* ===== PLAYBOOK GRID ===== */
+.pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.pb-grid{grid-template-columns:repeat(2,1fr)}}
+.pb-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .2s}
+.pb-card:hover{border-color:var(--orange);box-shadow:var(--shadow-o);transform:translateY(-2px)}
+.pb-icon{width:38px;height:38px;background:var(--orange-bg);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:9px}
+.pb-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:5px}
+.pb-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* ===== SCROLL TOP ===== */
+.scroll-top{position:fixed;bottom:22px;right:22px;width:38px;height:38px;background:var(--orange);color:#fff;border:none;border-radius:50%;font-size:17px;cursor:pointer;box-shadow:var(--shadow-o);z-index:300;display:flex;align-items:center;justify-content:center;transition:all .2s;opacity:0}
+.scroll-top.visible{opacity:1}
+.scroll-top:hover{background:var(--orange-dk);transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+.shopee-footer{background:#fff;border-top:1px solid var(--border);margin-top:30px;padding:18px 16px;text-align:center;color:var(--text3);font-size:12px}
+.shopee-footer span{color:var(--orange);font-weight:700}
+
+/* ========================================================
+   EXPERIÊNCIAS ALESSANDRA — PREMIUM SECTION
+   ======================================================== */
+
+/* Timeline */
+.exp-timeline{display:flex;flex-direction:column;gap:0;position:relative;padding-left:0}
+.exp-timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--orange),rgba(238,77,45,.1));z-index:0}
+
+.exp-item{display:flex;gap:0;position:relative;margin-bottom:4px;cursor:pointer}
+.exp-dot-wrap{position:relative;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0;width:50px}
+.exp-dot{width:22px;height:22px;background:var(--orange);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--orange-pale);margin-top:18px;flex-shrink:0;transition:all .25s}
+.exp-item:hover .exp-dot,.exp-item.open .exp-dot{box-shadow:0 0 0 5px rgba(238,77,45,.3);transform:scale(1.15)}
+.exp-line{width:2px;flex:1;background:transparent;margin:4px 0}
+
+.exp-card{flex:1;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);margin:8px 0 8px 8px;overflow:hidden;transition:all .25s;box-shadow:var(--shadow)}
+.exp-card:hover,.exp-card.open{border-color:var(--orange);box-shadow:var(--shadow-o)}
+.exp-card-hd{padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.exp-logo{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;font-weight:900;font-size:12px;color:#fff}
+.exp-meta{flex:1}
+.exp-co{font-size:15px;font-weight:800;color:var(--text)}
+.exp-role{font-size:12px;color:var(--text3);margin-top:1px}
+.exp-period{font-size:11px;color:var(--orange);font-weight:600;background:var(--orange-bg);padding:2px 9px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.exp-chevron{font-size:12px;color:var(--text3);transition:transform .25s;flex-shrink:0}
+.exp-item.open .exp-chevron{transform:rotate(180deg)}
+
+.exp-dashboard{display:none;padding:0 20px 20px;border-top:1px solid var(--border);background:#fff;animation:fadeSlide .3s ease}
+.exp-item.open .exp-dashboard{display:block}
+
+/* Exp inner tabs */
+.exp-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.exp-tabs::-webkit-scrollbar{display:none}
+.etab{padding:9px 14px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.etab:hover{color:var(--orange)}
+.etab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.etab-panel{display:none}
+.etab-panel.show{display:block}
+
+/* Big number cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:600px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dk) 100%);border-radius:var(--r-lg);padding:18px 16px;color:#fff;text-align:center;position:relative;overflow:hidden;transition:transform .2s}
+.kpi-card:hover{transform:translateY(-3px)}
+.kpi-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,.08);border-radius:50%}
+.kpi-num{font-size:28px;font-weight:900;letter-spacing:-1px}
+.kpi-lbl{font-size:11px;opacity:.88;margin-top:3px;font-weight:500}
+.kpi-card.alt{background:linear-gradient(135deg,#222 0%,#444 100%)}
+.kpi-card.alt2{background:linear-gradient(135deg,#1a56db 0%,#0043a0 100%)}
+
+/* Animated growth chart */
+.growth-chart{background:var(--gray-50);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.growth-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.growth-bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+.g-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.g-bar-wrap{flex:1;display:flex;align-items:flex-end;width:100%}
+.g-bar{width:100%;background:var(--orange-pale);border-radius:3px 3px 0 0;transition:height 1.4s cubic-bezier(.4,0,.2,1);min-height:4px;position:relative}
+.g-bar.fill{background:linear-gradient(180deg,var(--orange-lt),var(--orange))}
+.g-bar-val{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:var(--orange);white-space:nowrap}
+.g-lbl{font-size:9px;color:var(--text3);text-align:center;font-weight:500}
+
+/* Skill pills */
+.skill-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.skill-pill{background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--orange);cursor:default;transition:all .2s}
+.skill-pill:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* Shopee bridge */
+.shopee-bridge{background:linear-gradient(135deg,var(--orange-bg),#fff);border:1px solid var(--orange-pale);border-radius:var(--r-lg);padding:18px 20px;margin-top:14px}
+.bridge-title{font-size:13px;font-weight:700;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bridge-items{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:500px){.bridge-items{grid-template-columns:1fr}}
+.bridge-item{display:flex;align-items:flex-start;gap:8px;background:#fff;border-radius:var(--r);padding:10px 12px;border:1px solid var(--border)}
+.bridge-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:4px}
+.bridge-text{font-size:12px;color:var(--text);line-height:1.4}
+
+/* World map placeholder */
+.world-map{background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border:1px solid #c5d5ff;border-radius:var(--r-lg);padding:20px;text-align:center;position:relative;overflow:hidden;margin-bottom:14px}
+.world-map-inner{position:relative;z-index:1}
+.map-title{font-size:13px;font-weight:700;color:#1a56db;margin-bottom:16px}
+.map-dots{display:flex;justify-content:space-around;align-items:center;gap:12px;flex-wrap:wrap}
+.map-dot{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .2s}
+.map-dot:hover{transform:scale(1.1)}
+.map-pin{width:14px;height:14px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 4px rgba(238,77,45,.2);position:relative;animation:mapPulse 2s ease infinite}
+@keyframes mapPulse{0%,100%{box-shadow:0 0 0 4px rgba(238,77,45,.2)}50%{box-shadow:0 0 0 8px rgba(238,77,45,.05)}}
+.map-pin.blue{background:#1a56db;box-shadow:0 0 0 4px rgba(26,86,219,.2)}
+.map-pin.green{background:#00BFA5;box-shadow:0 0 0 4px rgba(0,191,165,.2)}
+.map-flag{font-size:22px}
+.map-country{font-size:11px;font-weight:700;color:var(--text)}
+.map-company{font-size:10px;color:var(--text3)}
+
+/* Highlight box */
+.hl-box{background:var(--orange);color:#fff;border-radius:var(--r-lg);padding:16px 20px;margin-top:14px}
+.hl-box-title{font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px;letter-spacing:.08em}
+.hl-box-text{font-size:14px;font-weight:700;line-height:1.55}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .hero-stats{display:none}
+  .notif-stream{display:none}
+  .nav-top{display:none}
+  .hero-h1{font-size:24px}
+  .pb-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING ===== -->
+<div id="loading">
+  <div class="ld-logo">
+    <div class="ld-icon">🛍️</div>
+    <div class="ld-name">Shopee <span>Social Lab</span></div>
+  </div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-sub">Carregando central de inteligência social</div>
+</div>
+
+<!-- ===== PROMO BAR ===== -->
+<div class="promo-bar">🛍️ Frete grátis em milhares de produtos · <a href="#">Ver ofertas</a></div>
+
+<!-- ===== NAV TOP ===== -->
+<div class="nav-top">
+  <div class="nav-top-inner">
+    <span class="ntl">Venda na Shopee</span>
+    <span class="ntl">Download</span>
+    <span class="ntl">Acompanhar Pedido</span>
+    <span class="ntl">Atendimento</span>
+    <span class="ntl">🇧🇷 PT</span>
+  </div>
+</div>
+
+<!-- ===== MAIN NAV ===== -->
+<nav class="main-nav">
+  <div class="main-nav-inner">
+    <div class="shopee-logo" onclick="goPage('pg-home')">
+      <div class="logo-icon">🛍️</div>
+      <div class="logo-text">Shopee</div>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" type="text" placeholder="Como eu lideraria o Social da Shopee — Estratégias · Viralização · Creators" readonly>
+      <button class="search-btn">🔍</button>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon-btn"><span style="font-size:21px">🔔</span><span>Alertas</span></button>
+      <button class="nav-icon-btn">
+        <div class="cart-badge"><span style="font-size:21px">🛒</span><span class="badge">5</span></div>
+        <span>Carrinho</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== CATEGORY NAV ===== -->
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <div class="cat-item active" onclick="goPage('pg-home',this)">🏠 Início</div>
+    <div class="cat-item" onclick="goPage('pg-resultados',this)">📈 Resultados Alessandra</div>
+    <div class="cat-item" onclick="goPage('pg-exp',this)">👩‍💼 Experiências Alessandra</div>
+    <div class="cat-item" onclick="goPage('pg-analise',this)">📊 Análise do Perfil Shopee</div>
+    <div class="cat-item" onclick="goPage('pg-contato',this)">📬 Contato</div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     HOME PAGE
+     =============================================================== -->
+<div id="pg-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div class="hero-banner-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="live-chip"><div class="live-dot"></div>AO VIVO</div>
+          Social Intelligence Lab
+        </div>
+        <h1 class="hero-h1">Como eu lideraria<br>o social da <span>Shopee.</span></h1>
+        <p class="hero-sub">Estratégias de conteúdo, viralização e creators.</p>
+        <div class="hero-btns">
+          <button class="btn-white" onclick="goPage('pg-resultados')">📈 Ver Resultados</button>
+          <button class="btn-outline-w" onclick="goPage('pg-analise')">📊 Análise do Perfil</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="h-stat-num">8.4M</div><div class="h-stat-lbl">Seguidores TikTok @shopee_br</div></div>
+        <div class="h-stat"><div class="h-stat-num">14.7M</div><div class="h-stat-lbl">Seguidores Instagram @shopee_br</div></div>
+        <div class="h-stat"><div class="h-stat-num">58M</div><div class="h-stat-lbl">Views — vídeo mais viral</div></div>
+        <div class="h-stat"><div class="h-stat-num">50.4M</div><div class="h-stat-lbl">Likes totais TikTok</div></div>
+      </div>
+    </div>
+    <div class="notif-stream" id="notifArea"></div>
+  </div>
+
+  <!-- HOME SUB-TABS -->
+  <div class="home-tabs">
+    <div class="home-tabs-inner">
+      <div class="htab active" onclick="setHtab(this,'h-overview')">Visão Geral</div>
+      <div class="htab" onclick="setHtab(this,'h-exp')">Resultados Alessandra</div>
+      <div class="htab" onclick="setHtab(this,'h-insights')">Insights Estratégicos</div>
+    </div>
+  </div>
+
+  <div class="page-wrap" style="padding-top:16px">
+
+    <!-- H-OVERVIEW -->
+    <div id="h-overview" class="hsub active">
+      <div class="ss">
+        <div class="ss-hd"><div class="ss-title">Explore o Social Lab</div><span class="live-chip"><div class="live-dot"></div>LIVE</span></div>
+        <div class="ss-body">
+          <div class="prod-grid">
+            <div class="prod-card" onclick="goPage('pg-resultados')">
+              <div class="prod-img"><span>📈</span><span class="prod-badge">DADOS</span></div>
+              <div class="prod-body"><div class="prod-title">Resultados Alessandra — +350% TikTok · +246% Reels · +1M MBA</div><div class="prod-price">01 — Resultados</div><div class="prod-sold">+350% TikTok · +1M MBA</div></div>
+            </div>
+            <div class="prod-card" onclick="goPage('pg-analise')">
+              <div class="prod-img"><span>📊</span><span class="prod-badge">DADOS</span></div>
+              <div class="prod-body"><div class="prod-title">Análise @shopee_br — TikTok e Instagram com dados reais</div><div class="prod-price">02 — Análise</div><div class="prod-sold">8.4M TikTok · 14.7M Instagram</div></div>
+            </div>
+            <div class="prod-card" onclick="goPage('pg-exp')">
+              <div class="prod-img"><span>⚡</span><span class="prod-badge">CASES</span></div>
+              <div class="prod-body"><div class="prod-title">Experiências Alessandra — Cases reais de crescimento</div><div class="prod-price">03 — Experiências</div><div class="prod-sold">Exame · Anacapri · Ford Models</div></div>
+            </div>
+            <div class="prod-card" onclick="goPage('pg-contato')">
+              <div class="prod-img"><span>📬</span><span class="prod-badge">CONTATO</span></div>
+              <div class="prod-body"><div class="prod-title">Entre em contato — E-mail e Telefone</div><div class="prod-price">04 — Contato</div><div class="prod-sold">alemonaco2023@gmail.com</div></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="ss">
+        <div class="ss-hd"><div class="ss-title">Insights em Destaque</div></div>
+        <div class="ss-body">
+          <div class="insight-grid">
+            <div class="insight-card" onclick="openModal('i_achado')">
+              <div class="ic-top"><div class="ic-icon">🔍</div><div><div class="ic-title">Pessoas não compartilham produtos</div><div class="ic-sub">Compartilham ACHADOS</div></div></div>
+              <div class="ic-body">O maior gatilho emocional da Shopee é a descoberta. Quem acha algo incrível quer ser o primeiro a contar.<div class="ic-tag">→ Ver análise completa</div></div>
+            </div>
+            <div class="insight-card" onclick="openModal('i_serie')">
+              <div class="ic-top"><div class="ic-icon">📹</div><div><div class="ic-title">Séries > Posts isolados</div><div class="ic-sub">Identidade cultural</div></div></div>
+              <div class="ic-body">A Shopee já tem reach. O que falta é identidade cultural consistente. Séries recorrentes criam antecipação e comunidade.<div class="ic-tag">→ Ver estratégia</div></div>
+            </div>
+            <div class="insight-card" onclick="openModal('i_comportamento')">
+              <div class="ic-top"><div class="ic-icon">🧠</div><div><div class="ic-title">Conteúdo de comportamento</div><div class="ic-sub">Não de produto</div></div></div>
+              <div class="ic-body">Marcas líderes de social criam conteúdo que espelha o comportamento e a identidade do público — não o produto.<div class="ic-tag">→ Ver fórmula</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- H-EXP (preview) -->
+    <div id="h-exp" class="hsub">
+      <div class="ss">
+        <div class="ss-hd"><div class="ss-title">Resultados Alessandra — Preview</div><span class="see-all" onclick="goPage('pg-resultados')">Ver tudo →</span></div>
+        <div class="ss-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div class="kpi-card" onclick="goPage('pg-exp')" style="cursor:pointer">
+              <div class="kpi-num">+350%</div><div class="kpi-lbl">Seguidores TikTok — Anacapri (4 meses)</div>
+            </div>
+            <div class="kpi-card alt" onclick="goPage('pg-exp')" style="cursor:pointer">
+              <div class="kpi-num">+246%</div><div class="kpi-lbl">Engajamento Reels — Ford Models</div>
+            </div>
+            <div class="kpi-card alt2" onclick="goPage('pg-exp')" style="cursor:pointer">
+              <div class="kpi-num">+1M</div><div class="kpi-lbl">Vendas em MBA — Exame</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;text-align:center">
+            <button class="btn-white" style="background:var(--orange);color:#fff;border:none;padding:11px 28px;font-size:13px;font-weight:700;border-radius:4px;cursor:pointer" onclick="goPage('pg-resultados')">📈 Explorar Resultados Completos →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- H-INSIGHTS -->
+    <div id="h-insights" class="hsub">
+      <div class="ss">
+        <div class="ss-hd"><div class="ss-title">Insights Estratégicos para Shopee</div></div>
+        <div class="ss-body">
+          <div class="quote-hl" onclick="openModal('pb_q1')">
+            <div class="quote-txt">Eu não acompanho trends. Eu entendo comportamento.</div>
+            <div class="quote-sub">→ Clique para entender a diferença</div>
+          </div>
+          <div class="quote-hl" onclick="openModal('pb_q2')" style="background:var(--orange-dk)">
+            <div class="quote-txt">Conteúdo bom gera views. Conteúdo cultural gera comunidade.</div>
+            <div class="quote-sub">→ Clique para ver o framework</div>
+          </div>
+          <div class="quote-hl" onclick="openModal('pb_q3')" style="background:#AA2A10">
+            <div class="quote-txt">Social media hoje é comportamento em tempo real.</div>
+            <div class="quote-sub">→ Clique para ver como opero</div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="pb-grid">
+              <div class="pb-card" onclick="openModal('pb1')"><div class="pb-icon">🧠</div><div class="pb-title">Estratégia + Criatividade</div><div class="pb-desc">Não separo branding de performance. Construo conteúdo que é belo, cultural e converte.</div></div>
+              <div class="pb-card" onclick="openModal('pb2')"><div class="pb-icon">⚡</div><div class="pb-title">Velocidade Cultural</div><div class="pb-desc">Entro em trends no timing certo. Antecipo o que vai saturar. Nunca persigo o que já foi.</div></div>
+              <div class="pb-card" onclick="openModal('pb3')"><div class="pb-icon">👥</div><div class="pb-title">Creator Economy</div><div class="pb-desc">Sei montar redes de creators por objetivo: awareness, conversão, comunidade e co-criação.</div></div>
+              <div class="pb-card" onclick="openModal('pb4')"><div class="pb-icon">📊</div><div class="pb-title">Data Informed</div><div class="pb-desc">Dados me dizem o que funcionou. Intuição cultural me diz por que. Os dois juntos = resultado.</div></div>
+              <div class="pb-card" onclick="openModal('pb5')"><div class="pb-icon">🎭</div><div class="pb-title">Identidade de Marca</div><div class="pb-desc">Construo tom de voz e posicionamento cultural que o público reconhece sem ver o logo.</div></div>
+              <div class="pb-card" onclick="openModal('pb6')"><div class="pb-icon">🌐</div><div class="pb-title">Social Listening Real</div><div class="pb-desc">A audiência sempre sabe o que quer antes da marca. Eu escuto antes de criar.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-wrap -->
+</div><!-- /pg-home -->
+
+<!-- ===============================================================
+     RESULTADOS ALESSANDRA
+     =============================================================== -->
+<div id="pg-resultados" class="page">
+  <div class="page-wrap">
+    <div class="ss">
+      <div class="ss-hd">
+        <div class="ss-title">Resultados Alessandra</div>
+        <span class="live-chip"><div class="live-dot"></div>DADOS REAIS</span>
+      </div>
+      <div class="ss-body">
+        <div style="background:var(--orange-bg);border-left:3px solid var(--orange);border-radius:0 4px 4px 0;padding:12px 16px;margin-bottom:20px">
+          <div style="font-size:12px;font-weight:700;color:var(--orange)">📌 RESULTADOS MENSURÁVEIS</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:3px">Números reais das experiências em conteúdo, social media e creator economy.</div>
+        </div>
+        <div class="metric-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">TikTok — Anacapri</div>
+            <div class="mc-val">+350%</div>
+            <div class="mc-sub">Seguidores em 4 meses</div>
+            <div class="sparkline"><div class="sp-bar" style="height:20%"></div><div class="sp-bar" style="height:38%"></div><div class="sp-bar" style="height:60%"></div><div class="sp-bar" style="height:82%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">Curtidas TikTok — Anacapri</div>
+            <div class="mc-val">+550%</div>
+            <div class="mc-sub">Em 4 meses</div>
+            <div class="sparkline"><div class="sp-bar" style="height:15%"></div><div class="sp-bar" style="height:30%"></div><div class="sp-bar" style="height:55%"></div><div class="sp-bar" style="height:78%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">Instagram — Anacapri</div>
+            <div class="mc-val">+16%</div>
+            <div class="mc-sub">Seguidores em 7 meses</div>
+            <div class="sparkline"><div class="sp-bar" style="height:40%"></div><div class="sp-bar" style="height:55%"></div><div class="sp-bar" style="height:70%"></div><div class="sp-bar" style="height:85%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">Engajamento Reels — Ford Models</div>
+            <div class="mc-val">+246%</div>
+            <div class="mc-sub">Crescimento de engajamento</div>
+            <div class="sparkline"><div class="sp-bar" style="height:25%"></div><div class="sp-bar" style="height:45%"></div><div class="sp-bar" style="height:68%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">Vendas MBA — Exame</div>
+            <div class="mc-val">+1M</div>
+            <div class="mc-sub">Em reais gerados por campanhas</div>
+            <div class="sparkline"><div class="sp-bar" style="height:30%"></div><div class="sp-bar" style="height:55%"></div><div class="sp-bar" style="height:80%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+          <div class="metric-card" onclick="goPage('pg-exp')">
+            <div class="mc-lbl">Projetos Globais</div>
+            <div class="mc-val">3</div>
+            <div class="mc-sub">Países: Brasil · EUA · Austrália</div>
+            <div class="sparkline"><div class="sp-bar" style="height:33%"></div><div class="sp-bar" style="height:66%"></div><div class="sp-bar fill" style="height:100%"></div></div>
+          </div>
+        </div>
+
+        <div class="ss" style="margin-top:14px">
+          <div class="ss-hd"><div class="ss-title">Crescimento TikTok Anacapri — Timeline Detalhada</div></div>
+          <div class="ss-body">
+            <div class="growth-chart">
+              <div class="growth-title">📊 Seguidores TikTok em 4 meses — Anacapri</div>
+              <div class="growth-bars">
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="15"><div class="g-bar-val">Base</div></div></div><div class="g-lbl">Início</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="28"><div class="g-bar-val">+80%</div></div></div><div class="g-lbl">Mês 1</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="45"><div class="g-bar-val">+180%</div></div></div><div class="g-lbl">Mês 2</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="68"><div class="g-bar-val">+260%</div></div></div><div class="g-lbl">Mês 3</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar fill" data-h="100"><div class="g-bar-val">+350%</div></div></div><div class="g-lbl">Mês 4</div></div>
+              </div>
+            </div>
+            <div class="growth-chart">
+              <div class="growth-title">📊 Engajamento Reels Ford Models</div>
+              <div class="growth-bars">
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="20"><div class="g-bar-val">Base</div></div></div><div class="g-lbl">Antes</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="45"><div class="g-bar-val">+80%</div></div></div><div class="g-lbl">Q1</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="65"><div class="g-bar-val">+160%</div></div></div><div class="g-lbl">Q2</div></div>
+                <div class="g-col"><div class="g-bar-wrap"><div class="g-bar fill" data-h="100"><div class="g-bar-val">+246%</div></div></div><div class="g-lbl">Final</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--orange);color:#fff;border-radius:var(--r-lg);padding:18px 22px;margin-top:14px">
+          <div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:8px;letter-spacing:.08em">🔑 SÍNTESE DOS RESULTADOS</div>
+          <div style="font-size:14px;font-weight:800;line-height:1.6">Crescimento consistente em toda experiência acumulada — de +16% até +550% em diferentes KPIs de social media. Cada número reflete estratégia orientada por dados, velocidade cultural e execução precisa.</div>
+          <div style="margin-top:12px">
+            <button class="btn-white" style="font-size:12px;padding:8px 18px" onclick="goPage('pg-exp')">👩‍💼 Ver Experiências Detalhadas →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     EXPERIÊNCIAS ALESSANDRA
+     =============================================================== -->
+<div id="pg-exp" class="page">
+  <div class="page-wrap">
+
+    <div class="ss">
+      <div class="ss-hd">
+        <div class="ss-title">Experiências Alessandra</div>
+        <span class="live-chip"><div class="live-dot"></div>CASES REAIS</span>
+      </div>
+      <div class="ss-body" style="padding-bottom:8px">
+        <div style="background:var(--orange-bg);border-left:3px solid var(--orange);border-radius:0 4px 4px 0;padding:12px 16px;margin-bottom:20px">
+          <div style="font-size:12px;font-weight:700;color:var(--orange)">📌 COMO USAR</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:3px">Clique em cada experiência para abrir o dashboard completo com métricas, estratégias e o que isso agrega à Shopee.</div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="exp-timeline">
+
+          <!-- ===== EXAME | GRUPO BTG ===== -->
+          <div class="exp-item" id="exp-exame">
+            <div class="exp-dot-wrap">
+              <div class="exp-dot"></div>
+              <div class="exp-line"></div>
+            </div>
+            <div class="exp-card" id="card-exame">
+              <div class="exp-card-hd" onclick="toggleExp('exame')">
+                <div class="exp-logo" style="background:linear-gradient(135deg,#1a1a1a,#444)">EXM</div>
+                <div class="exp-meta">
+                  <div class="exp-co">Exame | Grupo BTG</div>
+                  <div class="exp-role">Coordenadora de Marketing e Colunista</div>
+                </div>
+                <span class="exp-period">2025–2026</span>
+                <span class="exp-chevron">▼</span>
+              </div>
+              <div class="exp-dashboard">
+                <div class="exp-tabs">
+                  <div class="etab active" onclick="setEtab(this,'ex-atuacao')">📋 Atuação</div>
+                  <div class="etab" onclick="setEtab(this,'ex-dashboards')">📊 Dashboards</div>
+                  <div class="etab" onclick="setEtab(this,'ex-shopee')">🛍️ O que agrega à Shopee</div>
+                </div>
+
+                <div id="ex-atuacao" class="etab-panel show">
+                  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px">
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">🏗️ ESTRUTURAÇÃO DA ÁREA</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Criação e estruturação da área de creators do zero: processos, briefings, fluxos e KPIs para toda a operação de influenciadores.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">🎯 CAMPANHAS DIGITAIS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Criação de estratégias e campanhas 360°: social + editorial + eventos + funil de vendas. Integração com agências de PR e influência.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">✍️ ROTEIROS & BRIEFINGS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Desenvolvimento de roteiros e briefings para creators, campanhas e conteúdo editorial. Colunismo estratégico com as matérias mais lidas da Exame.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">💰 FUNIL DE VENDAS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Estruturação do funil de MBA, Graduação e Eventos. Campanhas que geraram mais de R$1M em matrículas via estratégia digital integrada.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">🤝 INTEGRAÇÃO DE TIMES</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Integração entre marketing, editorial, agências de PR e influência. Liderança de projetos complexos com múltiplas áreas simultâneas.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:8px">📋 IMPLEMENTAÇÃO DE PROCESSOS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.7">Criação de fluxos, processos e rotinas operacionais para a área de creators, conteúdo e campanhas. Gestão de brainstormings e ideação criativa.</div>
+                    </div>
+                  </div>
+                  <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+                    <div class="kpi-card alt"><div class="kpi-num">+1M</div><div class="kpi-lbl">Vendas MBA geradas por campanhas</div></div>
+                    <div class="kpi-card"><div class="kpi-num">360°</div><div class="kpi-lbl">Projetos integrando social, produto e vendas</div></div>
+                  </div>
+                </div>
+
+                <div id="ex-dashboards" class="etab-panel">
+                  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px">
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px;text-align:center">
+                      <div style="font-size:20px;margin-bottom:4px">🎯</div>
+                      <div style="font-size:12px;font-weight:700;color:var(--text)">Estratégia</div>
+                      <div style="font-size:10px;color:var(--text3);margin-top:3px">Campanhas orientadas por resultado</div>
+                    </div>
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px;text-align:center">
+                      <div style="font-size:20px;margin-bottom:4px">👥</div>
+                      <div style="font-size:12px;font-weight:700;color:var(--text)">Creators</div>
+                      <div style="font-size:10px;color:var(--text3);margin-top:3px">Área estruturada do zero</div>
+                    </div>
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px;text-align:center">
+                      <div style="font-size:20px;margin-bottom:4px">📣</div>
+                      <div style="font-size:12px;font-weight:700;color:var(--text)">Campanhas</div>
+                      <div style="font-size:10px;color:var(--text3);margin-top:3px">360° social + editorial + evento</div>
+                    </div>
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px;text-align:center">
+                      <div style="font-size:20px;margin-bottom:4px">✨</div>
+                      <div style="font-size:12px;font-weight:700;color:var(--text)">Branding</div>
+                      <div style="font-size:10px;color:var(--text3);margin-top:3px">Posicionamento e identidade</div>
+                    </div>
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px;text-align:center">
+                      <div style="font-size:20px;margin-bottom:4px">⚙️</div>
+                      <div style="font-size:12px;font-weight:700;color:var(--text)">Operação</div>
+                      <div style="font-size:10px;color:var(--text3);margin-top:3px">Fluxos, processos e KPIs</div>
+                    </div>
+                  </div>
+                  <div class="skill-cloud">
+                    <span class="skill-pill">🏗️ Estruturação de Área</span>
+                    <span class="skill-pill">👥 Gestão de Creators</span>
+                    <span class="skill-pill">📣 Campanhas Digitais</span>
+                    <span class="skill-pill">✍️ Roteiros & Briefings</span>
+                    <span class="skill-pill">💰 Funil de Vendas</span>
+                    <span class="skill-pill">🤝 Integração de Times</span>
+                    <span class="skill-pill">📋 Processos Operacionais</span>
+                    <span class="skill-pill">🎪 Eventos</span>
+                    <span class="skill-pill">🗞️ PR & Agências</span>
+                    <span class="skill-pill">✍️ Colunismo Estratégico</span>
+                  </div>
+                </div>
+
+                <div id="ex-shopee" class="etab-panel">
+                  <div class="shopee-bridge">
+                    <div class="bridge-title">🛍️ O que isso agrega na Shopee</div>
+                    <div class="bridge-items">
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Liderança estratégica</strong> — capacidade de conduzir projetos complexos com visão de negócio</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Gestão de projetos</strong> — do briefing ao resultado, com múltiplas áreas integradas</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Integração entre times</strong> — experiência real com marketing, editorial, PR e vendas</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Visão business + branding</strong> — conteúdo que converte e escala, não só conteúdo bonito</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Campanhas orientadas por resultado</strong> — +R$1M em vendas MBA via estratégia digital</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Visão de creator economy</strong> — área estruturada do zero com processos, fluxos e KPIs claros</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== ANACAPRI | GRUPO AREZZO ===== -->
+          <div class="exp-item" id="exp-anacapri">
+            <div class="exp-dot-wrap">
+              <div class="exp-dot"></div>
+              <div class="exp-line"></div>
+            </div>
+            <div class="exp-card" id="card-anacapri">
+              <div class="exp-card-hd" onclick="toggleExp('anacapri')">
+                <div class="exp-logo" style="background:linear-gradient(135deg,#c8a96e,#8B6914)">ANA</div>
+                <div class="exp-meta">
+                  <div class="exp-co">Anacapri | Grupo Arezzo</div>
+                  <div class="exp-role">Especialista em Marketing — TikTok-First Strategy</div>
+                </div>
+                <span class="exp-period">2024–2025</span>
+                <span class="exp-chevron">▼</span>
+              </div>
+              <div class="exp-dashboard">
+                <div class="exp-tabs">
+                  <div class="etab active" onclick="setEtab(this,'an-kpis')">📈 Resultados</div>
+                  <div class="etab" onclick="setEtab(this,'an-strategy')">🎵 Estratégia TikTok</div>
+                  <div class="etab" onclick="setEtab(this,'an-shopee')">🛍️ O que agrega à Shopee</div>
+                </div>
+
+                <div id="an-kpis" class="etab-panel show">
+                  <div class="kpi-grid">
+                    <div class="kpi-card"><div class="kpi-num" data-count="+350%" data-raw="350">+350%</div><div class="kpi-lbl">Seguidores TikTok em 4 meses</div></div>
+                    <div class="kpi-card"><div class="kpi-num" data-count="+550%" data-raw="550">+550%</div><div class="kpi-lbl">Curtidas TikTok em 4 meses</div></div>
+                    <div class="kpi-card"><div class="kpi-num" data-count="+16%" data-raw="16">+16%</div><div class="kpi-lbl">Seguidores Instagram em 7 meses</div></div>
+                  </div>
+                  <div class="growth-chart">
+                    <div class="growth-title">📊 Crescimento TikTok — Seguidores ao longo do tempo</div>
+                    <div class="growth-bars" id="an-bars">
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="15"><div class="g-bar-val">Base</div></div></div><div class="g-lbl">Início</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="28"><div class="g-bar-val">+80%</div></div></div><div class="g-lbl">Mês 1</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="45"><div class="g-bar-val">+180%</div></div></div><div class="g-lbl">Mês 2</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="68"><div class="g-bar-val">+260%</div></div></div><div class="g-lbl">Mês 3</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar fill" data-h="100"><div class="g-bar-val">+350%</div></div></div><div class="g-lbl">Mês 4</div></div>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--text2);line-height:1.7;background:var(--gray-50);border-radius:var(--r);padding:14px 16px">
+                    <strong style="color:var(--text)">O que foi feito:</strong> Estratégia de conteúdo para TikTok e Instagram com foco em tendências culturais, produtos aspiracionais com preços acessíveis, monitoramento de trends em tempo real, produção de conteúdo original, campanhas digitais e marketing de influência. Relatórios de performance e projetos 360°.
+                  </div>
+                </div>
+
+                <div id="an-strategy" class="etab-panel">
+                  <div style="background:linear-gradient(135deg,#000,#1a1a2e);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:14px;color:#fff">
+                    <div style="font-size:11px;font-weight:700;color:#EE4D2D;margin-bottom:6px;letter-spacing:.1em">🎵 TIKTOK-FIRST STRATEGY</div>
+                    <div style="font-size:14px;font-weight:700;line-height:1.6">Conteúdo criado para a plataforma, não adaptado para ela. Linguagem nativa, trends hijack no timing certo, POVs que geram replay e formatos que o algoritmo favorece.</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;font-size:12px;color:var(--text2)">
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-weight:700;color:var(--text);margin-bottom:6px">🎯 Abordagem TikTok</div>
+                      Conteúdo nativo com linguagem jovem, POVs de lifestyle, trends hijack no timing certo e formatos que geram replay alto. Campanhas com influenciadores briefados na linguagem da plataforma.
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-weight:700;color:var(--text);margin-bottom:6px">📷 Abordagem Instagram</div>
+                      Reels com curadoria visual por estética, carrosséis de curadoria de looks, stories com CTAs naturais e save-driven content. Foco em conteúdo compartilhável.
+                    </div>
+                  </div>
+                  <div class="skill-cloud">
+                    <span class="skill-pill">🎵 TikTok-Native</span>
+                    <span class="skill-pill">📡 Monitoramento de Trends</span>
+                    <span class="skill-pill">🎬 Produção de Conteúdo Original</span>
+                    <span class="skill-pill">📣 Campanhas com Influenciadores</span>
+                    <span class="skill-pill">🔄 Projetos 360°</span>
+                    <span class="skill-pill">📊 Relatórios de Performance</span>
+                    <span class="skill-pill">⚡ Velocidade Cultural</span>
+                    <span class="skill-pill">👥 Creator Strategy</span>
+                  </div>
+                </div>
+
+                <div id="an-shopee" class="etab-panel">
+                  <div class="shopee-bridge">
+                    <div class="bridge-title">🛍️ O que isso agrega na Shopee</div>
+                    <div class="bridge-items">
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Conteúdo TikTok-native</strong> — formato, ritmo e linguagem que o algoritmo favorece de verdade</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Leitura rápida de trends</strong> — processo de detecção e produção em menos de 48h</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Conteúdo compartilhável</strong> — formatos que o público quer mostrar para os amigos</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Velocidade cultural</strong> — entrei em trends antes da saturação e gerei +350% de crescimento</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Creator strategy</strong> — curadoria e briefing de influenciadores com alto retorno</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Campanhas social-first</strong> — estratégia com foco em viralização e crescimento orgânico</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== FORD MODELS ===== -->
+          <div class="exp-item" id="exp-ford">
+            <div class="exp-dot-wrap">
+              <div class="exp-dot"></div>
+              <div class="exp-line"></div>
+            </div>
+            <div class="exp-card" id="card-ford">
+              <div class="exp-card-hd" onclick="toggleExp('ford')">
+                <div class="exp-logo" style="background:linear-gradient(135deg,#1a56db,#0043a0)">FOR</div>
+                <div class="exp-meta">
+                  <div class="exp-co">Ford Models</div>
+                  <div class="exp-role">Analista Senior — Creators, Moda, Lifestyle & Campanhas Globais</div>
+                </div>
+                <span class="exp-period">2021–2024</span>
+                <span class="exp-chevron">▼</span>
+              </div>
+              <div class="exp-dashboard">
+                <div class="exp-tabs">
+                  <div class="etab active" onclick="setEtab(this,'fo-kpis')">📈 Resultados</div>
+                  <div class="etab" onclick="setEtab(this,'fo-global')">🌍 Projetos Globais</div>
+                  <div class="etab" onclick="setEtab(this,'fo-shopee')">🛍️ O que agrega à Shopee</div>
+                </div>
+
+                <div id="fo-kpis" class="etab-panel show">
+                  <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+                    <div class="kpi-card alt2"><div class="kpi-num">+246%</div><div class="kpi-lbl">Engajamento nos Reels</div></div>
+                    <div class="kpi-card alt"><div class="kpi-num">🌎</div><div class="kpi-lbl">Projetos: NY, Miami, Austrália, Brasil</div></div>
+                  </div>
+                  <div class="growth-chart">
+                    <div class="growth-title">📊 Crescimento de Engajamento Reels</div>
+                    <div class="growth-bars">
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="20"><div class="g-bar-val">Base</div></div></div><div class="g-lbl">Antes</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="45"><div class="g-bar-val">+80%</div></div></div><div class="g-lbl">Q1</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar" data-h="65"><div class="g-bar-val">+160%</div></div></div><div class="g-lbl">Q2</div></div>
+                      <div class="g-col"><div class="g-bar-wrap"><div class="g-bar fill" data-h="100"><div class="g-bar-val">+246%</div></div></div><div class="g-lbl">Final</div></div>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--text2);line-height:1.7;background:var(--gray-50);border-radius:var(--r);padding:14px 16px">
+                    <strong style="color:var(--text)">Escopo:</strong> Gestão de conteúdo Instagram e TikTok, projetos internacionais NY e Miami, roteiros, trends, creators, fashion trips, campanhas globais e conteúdo lifestyle. Conteúdo aspiracional de alto nível adaptado para o público local.
+                  </div>
+                </div>
+
+                <div id="fo-global" class="etab-panel">
+                  <div class="world-map">
+                    <div class="world-map-inner">
+                      <div class="map-title">🗺️ Presença Internacional — Ford Models</div>
+                      <div class="map-dots">
+                        <div class="map-dot" onclick="openModal('map_au')">
+                          <div class="map-flag">🇦🇺</div>
+                          <div class="map-pin green"></div>
+                          <div class="map-country">Austrália</div>
+                          <div class="map-company">Ephemeris</div>
+                        </div>
+                        <div class="map-dot" onclick="openModal('map_us')">
+                          <div class="map-flag">🇺🇸</div>
+                          <div class="map-pin blue"></div>
+                          <div class="map-country">NY · Miami</div>
+                          <div class="map-company">AMG · Ford Models</div>
+                        </div>
+                        <div class="map-dot" onclick="openModal('map_br')">
+                          <div class="map-flag">🇧🇷</div>
+                          <div class="map-pin"></div>
+                          <div class="map-country">Brasil</div>
+                          <div class="map-company">The Avocado Agency</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="skill-cloud">
+                    <span class="skill-pill">👗 Fashion Trips NY & Miami</span>
+                    <span class="skill-pill">📸 Conteúdo Lifestyle</span>
+                    <span class="skill-pill">🎥 TikTok Fashion-native</span>
+                    <span class="skill-pill">🌐 Campanhas Globais</span>
+                    <span class="skill-pill">✈️ Roteiros Internacionais</span>
+                    <span class="skill-pill">👑 Creator Management</span>
+                    <span class="skill-pill">💫 Trends Globais</span>
+                    <span class="skill-pill">🎨 Conteúdo Aspiracional</span>
+                  </div>
+                </div>
+
+                <div id="fo-shopee" class="etab-panel">
+                  <div class="shopee-bridge">
+                    <div class="bridge-title">🛍️ O que isso agrega na Shopee</div>
+                    <div class="bridge-items">
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Creator economy</strong> — gestão, briefing e ativação de creators com alto engajamento</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Conteúdo aspiracional</strong> — técnica de criar desejo sem parecer publicidade</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Branding lifestyle</strong> — posicionar produto como parte de um lifestyle desejável</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Influência cultural</strong> — entender o que torna conteúdo viral em diferentes contextos</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Campanhas com creators</strong> — experiência real com creators de moda, lifestyle e campanhas globais</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Conteúdo internacional adaptado localmente</strong> — experiência com mercados diferentes e adaptação cultural</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== KONECTAH ===== -->
+          <div class="exp-item" id="exp-konectah">
+            <div class="exp-dot-wrap">
+              <div class="exp-dot"></div>
+              <div class="exp-line"></div>
+            </div>
+            <div class="exp-card" id="card-konectah">
+              <div class="exp-card-hd" onclick="toggleExp('konectah')">
+                <div class="exp-logo" style="background:linear-gradient(135deg,#00BFA5,#007a6a)">KON</div>
+                <div class="exp-meta">
+                  <div class="exp-co">Konectah</div>
+                  <div class="exp-role">Analista Pleno — Agência Criativa · Múltiplos Clientes</div>
+                </div>
+                <span class="exp-period">2020–2021</span>
+                <span class="exp-chevron">▼</span>
+              </div>
+              <div class="exp-dashboard">
+                <div class="exp-tabs">
+                  <div class="etab active" onclick="setEtab(this,'ko-atuacao')">📋 Atuação</div>
+                  <div class="etab" onclick="setEtab(this,'ko-skills')">💡 Habilidades</div>
+                  <div class="etab" onclick="setEtab(this,'ko-shopee')">🛍️ O que agrega à Shopee</div>
+                </div>
+
+                <div id="ko-atuacao" class="etab-panel show">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px">📁 GESTÃO DE PROJETOS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.6">Gestão simultânea de projetos para múltiplas marcas. Planejamento estratégico, organização de fluxos e entregas dentro do prazo e qualidade.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px">📲 CONTEÚDO PARA MARCAS</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.6">Criação de conteúdo para múltiplas marcas simultâneas com identidade distinta para cada cliente e social media estratégico.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px">🔍 ANÁLISE DE CONCORRÊNCIA</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.6">Análise competitiva de mercado e concorrentes. Identificação de oportunidades e gaps para posicionamento estratégico de cada cliente.</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px">
+                      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px">📊 PERFORMANCE & CRIAÇÃO VISUAL</div>
+                      <div style="font-size:12px;color:var(--text2);line-height:1.6">Análise de performance de campanhas, relatórios e criação visual para diferentes canais e formatos de conteúdo.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="ko-skills" class="etab-panel">
+                  <div class="skill-cloud">
+                    <span class="skill-pill">📁 Gestão de Projetos</span>
+                    <span class="skill-pill">🏢 Múltiplos Clientes</span>
+                    <span class="skill-pill">📲 Social Media</span>
+                    <span class="skill-pill">🔍 Análise de Concorrência</span>
+                    <span class="skill-pill">📊 Performance</span>
+                    <span class="skill-pill">🎨 Criação Visual</span>
+                    <span class="skill-pill">📋 Planejamento Estratégico</span>
+                    <span class="skill-pill">⚙️ Organização de Fluxos</span>
+                  </div>
+                  <div style="background:var(--gray-50);border-radius:var(--r);padding:14px;margin-top:8px">
+                    <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">🏢 Experiência em Agência Criativa</div>
+                    <div style="font-size:12px;color:var(--text2);line-height:1.7">Trabalhar em agência com múltiplos clientes simultâneos exige uma capacidade única de alternar contextos, manter identidades distintas e entregar qualidade com velocidade. Habilidade diretamente aplicável na Shopee com múltiplas campanhas paralelas.</div>
+                  </div>
+                </div>
+
+                <div id="ko-shopee" class="etab-panel">
+                  <div class="shopee-bridge">
+                    <div class="bridge-title">🛍️ O que isso agrega na Shopee</div>
+                    <div class="bridge-items">
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Visão multitasking</strong> — capacidade de gerenciar múltiplas campanhas e projetos simultaneamente</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Operação eficiente</strong> — fluxos organizados e processos que garantem entrega com qualidade e velocidade</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Análise estratégica</strong> — leitura de mercado, concorrência e identificação de oportunidades</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Gestão simultânea de campanhas</strong> — experiência real com múltiplas frentes ao mesmo tempo</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Organização de fluxos</strong> — planejamento e execução com processos claros e eficientes</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== VISÃO GLOBAL ===== -->
+          <div class="exp-item" id="exp-global">
+            <div class="exp-dot-wrap">
+              <div class="exp-dot"></div>
+            </div>
+            <div class="exp-card" id="card-global">
+              <div class="exp-card-hd" onclick="toggleExp('global')">
+                <div class="exp-logo" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">🌐</div>
+                <div class="exp-meta">
+                  <div class="exp-co">Visão Global</div>
+                  <div class="exp-role">The Avocado Agency · AMG · Ephemeris — Internacional</div>
+                </div>
+                <span class="exp-period">Projetos Globais</span>
+                <span class="exp-chevron">▼</span>
+              </div>
+              <div class="exp-dashboard">
+                <div class="exp-tabs">
+                  <div class="etab active" onclick="setEtab(this,'gl-map')">🗺️ Presença Global</div>
+                  <div class="etab" onclick="setEtab(this,'gl-skills')">💡 Habilidades</div>
+                  <div class="etab" onclick="setEtab(this,'gl-shopee')">🛍️ Visão para Shopee</div>
+                </div>
+
+                <div id="gl-map" class="etab-panel show">
+                  <div class="world-map">
+                    <div class="world-map-inner">
+                      <div class="map-title">🌍 Atuação Internacional</div>
+                      <div class="map-dots">
+                        <div class="map-dot" onclick="openModal('map_au')">
+                          <div class="map-flag">🇦🇺</div>
+                          <div class="map-pin green"></div>
+                          <div class="map-country">Austrália</div>
+                          <div class="map-company">Ephemeris</div>
+                        </div>
+                        <div class="map-dot" onclick="openModal('map_us')">
+                          <div class="map-flag">🇺🇸</div>
+                          <div class="map-pin blue"></div>
+                          <div class="map-country">Estados Unidos</div>
+                          <div class="map-company">AMG</div>
+                        </div>
+                        <div class="map-dot" onclick="openModal('map_br')">
+                          <div class="map-flag">🇧🇷</div>
+                          <div class="map-pin"></div>
+                          <div class="map-country">Brasil</div>
+                          <div class="map-company">The Avocado Agency</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'" onclick="openModal('map_br')">
+                      <div style="font-size:22px;margin-bottom:6px">🥑</div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text)">The Avocado Agency</div>
+                      <div style="font-size:11px;color:var(--text3);margin-top:3px">Brasil · Creators · Campanhas · Posicionamento</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'" onclick="openModal('map_us')">
+                      <div style="font-size:22px;margin-bottom:6px">🎵</div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text)">AMG</div>
+                      <div style="font-size:11px;color:var(--text3);margin-top:3px">EUA · Branding · Visão Global de Conteúdo</div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'" onclick="openModal('map_au')">
+                      <div style="font-size:22px;margin-bottom:6px">✨</div>
+                      <div style="font-size:13px;font-weight:700;color:var(--text)">Ephemeris</div>
+                      <div style="font-size:11px;color:var(--text3);margin-top:3px">Austrália · Influência · Campanhas Premium</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="gl-skills" class="etab-panel">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:8px">📡 MARKETING DE INFLUÊNCIA</div>
+                      <div class="skill-cloud">
+                        <span class="skill-pill">👥 Gestão de Creators</span>
+                        <span class="skill-pill">📣 Campanhas</span>
+                        <span class="skill-pill">✂️ Curadoria</span>
+                        <span class="skill-pill">📝 Briefing</span>
+                        <span class="skill-pill">⚡ Ativações</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:8px">🌐 COMPORTAMENTO DIGITAL GLOBAL</div>
+                      <div class="skill-cloud">
+                        <span class="skill-pill">🧠 Tendências Globais</span>
+                        <span class="skill-pill">🎯 Adaptação Cultural</span>
+                        <span class="skill-pill">💫 Branding Internacional</span>
+                        <span class="skill-pill">🌍 Conteúdo Global</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:8px">✨ BRANDING & POSICIONAMENTO</div>
+                      <div class="skill-cloud">
+                        <span class="skill-pill">🎭 Identidade de Marca</span>
+                        <span class="skill-pill">💡 Posicionamento</span>
+                        <span class="skill-pill">👁️ Estética Visual</span>
+                        <span class="skill-pill">🎬 Conteúdo Premium</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:8px">📊 CONTEÚDO ESTRATÉGICO</div>
+                      <div class="skill-cloud">
+                        <span class="skill-pill">📢 Awareness</span>
+                        <span class="skill-pill">🔄 Compartilhamento</span>
+                        <span class="skill-pill">👥 Comunidade</span>
+                        <span class="skill-pill">💰 Conversão</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="gl-shopee" class="etab-panel">
+                  <div class="shopee-bridge">
+                    <div class="bridge-title">🛍️ O que isso agrega na Shopee</div>
+                    <div class="bridge-items">
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Visão global de conteúdo</strong> — repertório cultural amplo de diferentes mercados e contextos</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Creator economy internacional</strong> — como marcas globais ativam creators com autenticidade</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Tendências globais</strong> — capacidade de identificar o que está acontecendo no mundo antes de chegar ao Brasil</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Adaptação cultural</strong> — experiência de adaptar conteúdo global para linguagem local com relevância</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Branding internacional</strong> — entendimento de como marcas globais constroem identidade cultural</div></div>
+                      <div class="bridge-item"><div class="bridge-dot"></div><div class="bridge-text"><strong>Repertório cultural</strong> — visão ampla que alimenta criatividade e posicionamento da Shopee</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /timeline -->
+      </div>
+    </div>
+  </div>
+</div><!-- /pg-exp -->
+
+</div><!-- /pg-exp -->
+
+<!-- ===============================================================
+     ANÁLISE DO PERFIL SHOPEE
+     =============================================================== -->
+<div id="pg-analise" class="page">
+  <div class="page-wrap">
+
+    <!-- PROFILE CARDS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div class="ss" style="margin-bottom:0">
+        <div class="ss-hd" style="background:linear-gradient(90deg,#010101,#222);border-radius:4px 4px 0 0">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;background:#EE1D52;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">▶</div>
+            <div><div style="color:#fff;font-size:14px;font-weight:800">@shopee_br</div><div style="color:rgba(255,255,255,.6);font-size:11px">TikTok · Conta Verificada ✅</div></div>
+          </div>
+          <span class="live-chip" style="background:#EE1D52"><div class="live-dot"></div>TIKTOK</span>
+        </div>
+        <div style="padding:14px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px">
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#EE1D52">8.4M</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Seguidores</div></div>
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#EE1D52">50.4M</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Likes totais</div></div>
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#EE1D52">116</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Seguindo</div></div>
+          </div>
+          <div style="background:var(--gray-50);border:1px solid var(--border);border-radius:4px;padding:9px 11px;margin-bottom:11px"><div style="font-size:10px;color:var(--text3);font-weight:600;margin-bottom:3px">BIO OFICIAL</div><div style="font-size:13px;font-weight:600">"Na Shopee compensa mais ✌️😗"</div></div>
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">PLAYLISTS OFICIAIS</div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <div style="display:flex;justify-content:space-between;padding:5px 9px;background:var(--orange-bg);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer" onclick="openModal('pl1')"><span>👠 #ModaShopee</span><span style="color:var(--orange)">20 posts →</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 9px;background:var(--gray-50);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer" onclick="openModal('pl2')"><span>🤭 Divertidos</span><span style="color:var(--orange)">16 posts →</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 9px;background:var(--orange-bg);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer" onclick="openModal('pl3')"><span>🧡 #ShopeeLovers</span><span style="color:var(--orange)">14 posts →</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 9px;background:var(--gray-50);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer" onclick="openModal('pl4')"><span>🍳 Receitinhas</span><span style="color:var(--orange)">13 posts →</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 9px;background:var(--orange-bg);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer" onclick="openModal('pl5')"><span>🧸 Itens Kawaii</span><span style="color:var(--orange)">15 posts →</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ss" style="margin-bottom:0">
+        <div class="ss-hd" style="background:linear-gradient(90deg,#833AB4,#E1306C,#F77737);border-radius:4px 4px 0 0">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📸</div>
+            <div><div style="color:#fff;font-size:14px;font-weight:800">@shopee_br</div><div style="color:rgba(255,255,255,.7);font-size:11px">Instagram</div></div>
+          </div>
+          <span class="live-chip" style="background:#E1306C"><div class="live-dot"></div>INSTAGRAM</span>
+        </div>
+        <div style="padding:14px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px">
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#E1306C">14.7M</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Seguidores</div></div>
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#E1306C">7.607</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Posts</div></div>
+            <div style="text-align:center;padding:10px 6px;background:var(--gray-50);border-radius:4px;border:1px solid var(--border)"><div style="font-size:18px;font-weight:800;color:#E1306C">249</div><div style="font-size:10px;color:var(--text3);margin-top:1px">Seguindo</div></div>
+          </div>
+          <div style="background:var(--gray-50);border:1px solid var(--border);border-radius:4px;padding:9px 11px;margin-bottom:11px"><div style="font-size:10px;color:var(--text3);font-weight:600;margin-bottom:3px">BIO OFICIAL</div><div style="font-size:13px;font-weight:600">"Veio do app? 👀 Aqui tem cupom toda semana, viu!? 🧡✨"</div></div>
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">HIGHLIGHTS ATIVOS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Shô de olho</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Quero Cupom</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Segurança</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Destrave 🔓</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Super Stars</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Lives</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Creators</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Afiliados</span>
+            <span style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--orange)">Prêmios</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT BANNER -->
+    <div style="background:var(--orange);color:#fff;border-radius:var(--r);padding:13px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;cursor:pointer" onclick="openModal('ig_insight')">
+      <span style="font-size:26px;flex-shrink:0">💡</span>
+      <div><div style="font-size:10px;font-weight:700;opacity:.85;margin-bottom:2px">🔑 INSIGHT ESTRATÉGICO — INSTAGRAM</div><div style="font-size:13px;font-weight:700">O Instagram @shopee_br tem 14.7M seguidores mas quem viraliza são os creators e afiliados — não o perfil oficial. Essa é uma oportunidade enorme. → Clique para ver</div></div>
+    </div>
+
+    <!-- ANÁLISE TABS -->
+    <div class="ss">
+      <div class="ss-hd"><div class="ss-title">Análise de Conteúdo</div><span style="font-size:12px;color:var(--text3)">Dados reais coletados dos perfis</span></div>
+      <div class="ss-body">
+        <div class="inner-tabs">
+          <div class="itab active" onclick="setItab(this,'ia-top')">🏆 Top 10 Vídeos TikTok</div>
+          <div class="itab" onclick="setItab(this,'ia-ig')">📸 Posts Instagram Reais</div>
+          <div class="itab" onclick="setItab(this,'ia-padroes')">📐 Padrões de Viralização</div>
+          <div class="itab" onclick="setItab(this,'ia-criaria')">✍️ O que eu criaria</div>
+        </div>
+
+        <div id="ia-top" class="itab-panel show">
+          <div style="background:#010101;color:#fff;border-radius:var(--r);padding:9px 13px;margin-bottom:12px;font-size:12px;display:flex;align-items:center;gap:8px"><span style="color:#EE1D52;font-weight:700">▶ @shopee_br</span> — Vídeos mais virais por views · Clique para ver o insight de cada um</div>
+          <div class="trend-list">
+            <div class="trend-row" onclick="openModal('vid1')" style="background:linear-gradient(90deg,rgba(238,29,82,.05),transparent)"><div class="trend-rank">🥇</div><div class="trend-info"><div class="trend-name">Animação de produtos para o 10.10 da Shopee</div><div class="trend-sub">Animação criativa · Data comemorativa · Senso de urgência</div></div><div class="trend-badge hot-badge">58M views</div></div>
+            <div class="trend-row" onclick="openModal('vid2')"><div class="trend-rank">🥈</div><div class="trend-info"><div class="trend-name">Collab com Larissa Manoela — "Meu Mood na Black Friday"</div><div class="trend-sub">Celebridade + humor + data sazonal · Alta afinidade com o público</div></div><div class="trend-badge hot-badge">56.8M views</div></div>
+            <div class="trend-row" onclick="openModal('vid3')"><div class="trend-rank">🥉</div><div class="trend-info"><div class="trend-name">Conteúdo de produto / lifestyle cotidiano</div><div class="trend-sub">Lifestyle aspiracional acessível · Cotidiano com produtos Shopee</div></div><div class="trend-badge up-badge">52.2M views</div></div>
+            <div class="trend-row" onclick="openModal('vid4')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">4</div><div class="trend-info"><div class="trend-name">Dica de economia 5.5 — viralizou com morte de Paulo Gustavo</div><div class="trend-sub">Timing cultural inesperado · Viralização orgânica por coincidência</div></div><div class="trend-badge up-badge">51.1M views</div></div>
+            <div class="trend-row" onclick="openModal('vid5')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">5</div><div class="trend-info"><div class="trend-name">Casal usando produtos Shopee — lifestyle</div><div class="trend-sub">Identificação emocional · Personagem recorrente</div></div><div class="trend-badge up-badge">50.4M views</div></div>
+            <div class="trend-row" onclick="openModal('vid6')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">6</div><div class="trend-info"><div class="trend-name">Personagem / humor — vídeo puramente cômico</div><div class="trend-sub">Entretenimento puro · Sem product push · Persona recorrente</div></div><div class="trend-badge up-badge">50M views</div></div>
+            <div class="trend-row" onclick="openModal('vid7')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">7</div><div class="trend-info"><div class="trend-name">Unboxing — pacote Shopee chegando em casa</div><div class="trend-sub">Suspense + revelação · Alto loop rate · Identificação universal</div></div><div class="trend-badge up-badge">49.7M views</div></div>
+            <div class="trend-row" onclick="openModal('vid8')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">8</div><div class="trend-info"><div class="trend-name">Cupom com música viral "WFM" de RealestK</div><div class="trend-sub">Trending sound boost · Algoritmo prioriza áudios em alta</div></div><div class="trend-badge up-badge">49.4M views</div></div>
+            <div class="trend-row" onclick="openModal('vid9')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">9</div><div class="trend-info"><div class="trend-name">Personagem "URGENTE!" com peruca roxa — anunciando 2.2</div><div class="trend-sub">Persona cômica recorrente · Urgência + humor · Data numérica Shopee</div></div><div class="trend-badge up-badge">46.9M views</div></div>
+            <div class="trend-row" onclick="openModal('vid10')"><div class="trend-rank" style="color:var(--text3);font-weight:700;font-size:13px">10</div><div class="trend-info"><div class="trend-name">Cupons R$2MM — Economia e desconto massivo</div><div class="trend-sub">FOMO ativado · Promoção + urgência · Compartilhamento por utilidade</div></div><div class="trend-badge up-badge">42.8M views</div></div>
+          </div>
+        </div>
+
+        <div id="ia-ig" class="itab-panel">
+          <div style="background:linear-gradient(90deg,#833AB4,#E1306C);color:#fff;border-radius:var(--r);padding:9px 13px;margin-bottom:12px;font-size:12px"><strong>@shopee_br no Instagram</strong> — Posts recentes coletados em tempo real · 14.7M seguidores</div>
+          <div class="comment-list">
+            <div class="comment-item" onclick="openModal('igp1')"><div class="com-avatar" style="background:linear-gradient(135deg,#E1306C,#833AB4);border:none;color:#fff;font-size:11px;font-weight:700">IG</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="com-user" style="color:#833AB4">Creator @camilasilvadarocha_</div><span style="font-size:10px;color:var(--text3)">Maio 2026</span></div><div class="com-text">"maravilhosa! o rodeio vai ficar pequeno de tão linda que ela ficou com os achadinhos do meu app! 😍🤠🧡 #ShopeeBR"</div><div class="com-insight">🔑 "Achadinhos do meu app" — linguagem de descoberta que converte mais que qualquer CTA direto</div></div></div>
+            <div class="comment-item" onclick="openModal('igp2')"><div class="com-avatar" style="background:linear-gradient(135deg,#E1306C,#833AB4);border:none;color:#fff;font-size:11px;font-weight:700">IG</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="com-user" style="color:#833AB4">Creator @giu.braaga</div><span style="font-size:10px;color:var(--text3)">Maio 2026</span></div><div class="com-text">"Ok, agora eu quero TODOS! esses achadinhos do meu app são PER-FEI-TOS 🧡✨ quero ver quem já vai colocar no carrinho agora 👀🛒 #ShopeeBR"</div><div class="com-insight">🔑 Reação de desejo genuíno + CTA implícito — o público vai ao carrinho por vontade própria</div></div></div>
+            <div class="comment-item" onclick="openModal('igp3')"><div class="com-avatar" style="background:linear-gradient(135deg,#E1306C,#833AB4);border:none;color:#fff;font-size:11px;font-weight:700">IG</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="com-user" style="color:#833AB4">Creator @brigidabriito</div><span style="font-size:10px;color:var(--text3)">Maio 2026</span></div><div class="com-text">"eu amei a dica! O óleo de cabelo mais prático que você vai achar na vida! da pra levar em todo lugar e sempre estar com o cabelo impecável! 🧡✨ #ShopeeBR"</div><div class="com-insight">🔑 Review prática com 1 benefício concreto — superlativo honesto cria curiosidade sem soar publicitário</div></div></div>
+            <div class="comment-item" onclick="openModal('igp4')"><div class="com-avatar" style="background:linear-gradient(135deg,#E1306C,#833AB4);border:none;color:#fff;font-size:11px;font-weight:700">IG</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="com-user" style="color:#833AB4">Creator @jaquenacozinha</div><span style="font-size:10px;color:var(--text3)">Maio 2026</span></div><div class="com-text">"Eu ouvi LINDA?! 🧡 nada como se arrumar, sair e se divertir com as pessoas que você ama! ✨🥰"</div><div class="com-insight">🔑 Lifestyle emocional com produtos Shopee integrados naturalmente — brand affinity máximo</div></div></div>
+          </div>
+          <div style="background:var(--orange-bg);border:1px solid var(--orange-pale);border-radius:var(--r);padding:12px 15px;margin-top:10px"><div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:5px">🔑 PADRÃO IDENTIFICADO</div><div style="font-size:13px;font-weight:700;color:var(--text)">O Instagram usa creators reais com linguagem "achadinhos do meu app" — descoberta, não publicidade. <strong style="color:var(--orange)">Esse é o tom que mais converte.</strong></div></div>
+        </div>
+
+        <div id="ia-padroes" class="itab-panel">
+          <div style="background:var(--orange-bg);border-radius:var(--r);padding:9px 13px;margin-bottom:14px;font-size:12px;color:var(--text2)">8 padrões identificados nos vídeos acima de 40M de views. Clique em qualquer linha para ver o insight completo.</div>
+          <div class="bar-list">
+            <div class="bar-row" onclick="openModal('pad1')"><div class="bar-label">1. Revelação de Preço (surpresa)</div><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><div class="bar-num">96%</div></div>
+            <div class="bar-row" onclick="openModal('pad2')"><div class="bar-label">2. Curadoria com Listas (Top N)</div><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><div class="bar-num">89%</div></div>
+            <div class="bar-row" onclick="openModal('pad3')"><div class="bar-label">3. Persona Recorrente + Humor</div><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><div class="bar-num">84%</div></div>
+            <div class="bar-row" onclick="openModal('pad4')"><div class="bar-label">4. Datas com Urgência (1.1, 5.5...)</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="bar-num">80%</div></div>
+            <div class="bar-row" onclick="openModal('pad5')"><div class="bar-label">5. Collab Celebridade / Creator</div><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><div class="bar-num">76%</div></div>
+            <div class="bar-row" onclick="openModal('pad6')"><div class="bar-label">6. Produtos Inusitados / Curiosos</div><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><div class="bar-num">72%</div></div>
+            <div class="bar-row" onclick="openModal('pad7')"><div class="bar-label">7. Lifestyle Aspiracional Acessível</div><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><div class="bar-num">68%</div></div>
+            <div class="bar-row" onclick="openModal('pad8')"><div class="bar-label">8. Música / Áudio Viral como Trilha</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="bar-num">62%</div></div>
+          </div>
+          <div style="background:var(--orange);color:#fff;border-radius:var(--r);padding:13px 16px;margin-top:14px"><div style="font-size:10px;font-weight:700;opacity:.85;margin-bottom:4px">🔑 RESUMO</div><div style="font-size:13px;font-weight:700;line-height:1.6">O padrão dominante é <u>surpresa de valor</u> — mostrar que algo parece caro mas custa pouco. Some isso com humor, datas e curiosidade: é a fórmula dos 50M+ views.</div></div>
+        </div>
+
+        <div id="ia-criaria" class="itab-panel">
+          <div style="background:var(--orange-bg);border-left:3px solid var(--orange);border-radius:0 4px 4px 0;padding:11px 14px;margin-bottom:14px"><div style="font-size:11px;font-weight:700;color:var(--orange)">🔑 MEU PONTO DE VISTA</div><div style="font-size:13px;font-weight:700;color:var(--text);margin-top:3px">A Shopee já tem 8.4M no TikTok e 14.7M no Instagram. O que falta é <strong style="color:var(--orange)">identidade cultural consistente</strong>. Criaria isso com séries, não posts isolados.</div></div>
+          <div class="prod-grid">
+            <div class="prod-card" onclick="openModal('mk1')"><div class="prod-img"><span>🌐</span><span class="prod-badge">SÉRIE</span></div><div class="prod-body"><div class="prod-title">Internet Finds BR — Achados absurdos toda quinta</div><div class="prod-price" style="font-size:12px">TikTok · Semanal</div><div class="prod-sold">UGC driver · Fidelização</div></div></div>
+            <div class="prod-card" onclick="openModal('mk2')"><div class="prod-img"><span>✨</span><span class="prod-badge">REELS</span></div><div class="prod-body"><div class="prod-title">POV Aesthetic — Clean girl, Y2K, quiet luxury</div><div class="prod-price" style="font-size:12px">Instagram · 3x/sem</div><div class="prod-sold">Save magnet · Follows</div></div></div>
+            <div class="prod-card" onclick="openModal('mk3')"><div class="prod-img"><span>🏠</span><span class="prod-badge">COLLAB</span></div><div class="prod-body"><div class="prod-title">Creator Rooms — Cômodo 100% Shopee</div><div class="prod-price" style="font-size:12px">Branded Content</div><div class="prod-sold">Lifestyle · Alta retenção</div></div></div>
+            <div class="prod-card" onclick="openModal('mk4')"><div class="prod-img"><span>😱</span><span class="prod-badge">UGC</span></div><div class="prod-body"><div class="prod-title">Ninguém acredita que é Shopee</div><div class="prod-price" style="font-size:12px">TikTok + Instagram</div><div class="prod-sold">Viral loop · Conversão</div></div></div>
+            <div class="prod-card" onclick="openModal('mk5')"><div class="prod-img"><span>📡</span><span class="prod-badge">LIVE</span></div><div class="prod-body"><div class="prod-title">Achado do Dia — Live Commerce diária 20h</div><div class="prod-price" style="font-size:12px">TikTok Live · 5x/sem</div><div class="prod-sold">Urgência · Conversão</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ===============================================================
+     CONTATO
+     =============================================================== -->
+<div id="pg-contato" class="page">
+  <div class="page-wrap">
+    <div class="ss">
+      <div class="ss-hd">
+        <div class="ss-title">Contato</div>
+        <span class="live-chip"><div class="live-dot"></div>DISPONÍVEL</span>
+      </div>
+      <div class="ss-body">
+        <div style="background:linear-gradient(135deg,var(--orange-bg),#fff);border:1px solid var(--orange-pale);border-radius:var(--r-lg);padding:28px 24px;margin-bottom:20px;text-align:center">
+          <div style="font-size:36px;margin-bottom:12px">👩‍💼</div>
+          <div style="font-size:22px;font-weight:900;color:var(--text);margin-bottom:6px">Alessandra Monaco</div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:20px">Estratégia de Conteúdo · Social Media · Creator Economy · Branding</div>
+          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <span class="skill-pill" style="font-size:13px">📱 TikTok Strategy</span>
+            <span class="skill-pill" style="font-size:13px">👥 Creator Economy</span>
+            <span class="skill-pill" style="font-size:13px">📊 Social Media</span>
+            <span class="skill-pill" style="font-size:13px">✨ Branding</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;cursor:pointer;transition:all .25s;text-align:center" onmouseover="this.style.borderColor='var(--orange)';this.style.boxShadow='var(--shadow-o)'" onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'" onclick="window.location.href='mailto:alemonaco2023@gmail.com'">
+            <div style="font-size:32px;margin-bottom:10px">✉️</div>
+            <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px;letter-spacing:.08em">E-MAIL</div>
+            <div style="font-size:15px;font-weight:700;color:var(--text)">alemonaco2023@gmail.com</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:6px">Clique para enviar um e-mail</div>
+            <div style="margin-top:14px">
+              <button class="btn-white" style="background:var(--orange);color:#fff;border:none;padding:9px 22px;font-size:12px;font-weight:700;border-radius:4px;cursor:pointer;font-family:inherit" onclick="window.location.href='mailto:alemonaco2023@gmail.com'">Enviar E-mail →</button>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;cursor:pointer;transition:all .25s;text-align:center" onmouseover="this.style.borderColor='var(--orange)';this.style.boxShadow='var(--shadow-o)'" onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'" onclick="window.location.href='tel:11974779668'">
+            <div style="font-size:32px;margin-bottom:10px">📞</div>
+            <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px;letter-spacing:.08em">TELEFONE</div>
+            <div style="font-size:15px;font-weight:700;color:var(--text)">(11) 97477-9668</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:6px">Clique para ligar ou WhatsApp</div>
+            <div style="margin-top:14px">
+              <button class="btn-white" style="background:var(--orange);color:#fff;border:none;padding:9px 22px;font-size:12px;font-weight:700;border-radius:4px;cursor:pointer;font-family:inherit" onclick="window.location.href='tel:11974779668'">Ligar Agora →</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--orange);color:#fff;border-radius:var(--r-lg);padding:20px 24px;margin-top:20px;text-align:center">
+          <div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:8px;letter-spacing:.08em">🛍️ PRÓXIMO PASSO</div>
+          <div style="font-size:16px;font-weight:800;line-height:1.55;margin-bottom:14px">Vamos conversar sobre como eu posso liderar o social da Shopee?</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn-white" style="font-size:12px;padding:9px 22px" onclick="window.location.href='mailto:alemonaco2023@gmail.com'">✉️ Enviar E-mail</button>
+            <button class="btn-outline-w" style="font-size:12px;padding:9px 22px" onclick="goPage('pg-exp')">👩‍💼 Ver Experiências</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="shopee-footer"><span>Shopee Social Lab</span> — Como eu lideraria o social da Shopee · Alessandra · 2025</div>
+
+<!-- ===== SCROLL TOP ===== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOv" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-hd"><div><div class="modal-tag-lbl" id="mTag"></div><div class="modal-title" id="mTitle"></div></div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-bd"><div class="modal-body" id="mBody"></div><div class="modal-kpis" id="mKpis"></div></div>
+  </div>
+</div>
+
+<script>
+// ===== LOADING =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loading');
+    l.classList.add('out');
+    setTimeout(() => l.style.display='none', 700);
+    startNotifs();
+    animateGrowthBars();
+  }, 2400);
+});
+
+// ===== PAGES =====
+function goPage(id, catEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+  if (catEl) catEl.classList.add('active');
+  else {
+    const map = {'pg-home':0,'pg-resultados':1,'pg-exp':2,'pg-analise':3,'pg-contato':4};
+    const items = document.querySelectorAll('.cat-item');
+    if (map[id] !== undefined) items[map[id]]?.classList.add('active');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== HOME SUB-TABS =====
+function setHtab(el, id) {
+  el.closest('.home-tabs-inner').querySelectorAll('.htab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.hsub').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== INNER TABS =====
+function setItab(el, panelId) {
+  const parent = el.closest('.ss-body') || el.closest('.page');
+  parent.querySelectorAll('.itab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  parent.querySelectorAll('.itab-panel').forEach(p => p.classList.remove('show'));
+  document.getElementById(panelId).classList.add('show');
+}
+
+// ===== EXP TABS =====
+function setEtab(el, panelId) {
+  const parent = el.closest('.exp-dashboard');
+  parent.querySelectorAll('.etab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  parent.querySelectorAll('.etab-panel').forEach(p => p.classList.remove('show'));
+  document.getElementById(panelId).classList.add('show');
+  animateGrowthBars();
+}
+
+// ===== TOGGLE EXP =====
+function toggleExp(id) {
+  const item = document.getElementById('exp-' + id);
+  const card = document.getElementById('card-' + id);
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.exp-item').forEach(i => i.classList.remove('open'));
+  document.querySelectorAll('.exp-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) {
+    item.classList.add('open');
+    card.classList.add('open');
+    setTimeout(animateGrowthBars, 100);
+  }
+}
+
+// ===== FORMULA =====
+function toggleFormula(el, panelId) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.formula-chip').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.formula-panel').forEach(p => p.classList.remove('show'));
+  if (!isOpen) { el.classList.add('open'); document.getElementById(panelId).classList.add('show'); }
+}
+
+// ===== GROWTH BARS ANIMATION =====
+function animateGrowthBars() {
+  document.querySelectorAll('.g-bar[data-h]').forEach(bar => {
+    const h = parseInt(bar.dataset.h);
+    bar.style.height = h + '%';
+    bar.dataset.animated = '1';
+  });
+}
+
+// ===== NOTIFS =====
+const notifs = [
+  {dot:'ndot-g', text:'<strong>+350%</strong> · TikTok Anacapri em 4 meses'},
+  {dot:'ndot-o', text:'Trend: <strong>Quiet Luxury ↑ 🔥</strong>'},
+  {dot:'ndot-b', text:'<strong>+246%</strong> engajamento · Ford Models Reels'},
+  {dot:'ndot-g', text:'Insight: público quer <strong>achados</strong>'},
+  {dot:'ndot-o', text:'<strong>+1M</strong> em vendas MBA · Exame'},
+];
+let ni = 0;
+function startNotifs() {
+  const area = document.getElementById('notifArea');
+  if (!area) return;
+  function add() {
+    const n = notifs[ni % notifs.length]; ni++;
+    const d = document.createElement('div');
+    d.className = 'notif-pill';
+    d.style.animationDelay = '0s';
+    d.innerHTML = `<div class="ndot ${n.dot}"></div>${n.text}`;
+    area.appendChild(d);
+    if (area.children.length > 4) area.removeChild(area.firstChild);
+    setTimeout(add, 3000);
+  }
+  setTimeout(add, 800);
+}
+
+// ===== SCROLL TOP =====
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+});
+
+// ===== MODAL =====
+const MD = {
+  i_achado:{tag:'🔍 INSIGHT',title:'Pessoas não compartilham produtos',body:`<strong>Compartilham ACHADOS.</strong><br><br>O maior gatilho emocional da Shopee é a descoberta. Quem encontra algo incrível quer ser o primeiro a contar — e isso gera compartilhamento orgânico sem incentivo.<br><br>O social deve ser posicionado como plataforma de descoberta, não de promoção.`,kpis:['Compartilhamento orgânico','Save rate alto','Brand identity']},
+  i_serie:{tag:'📹 INSIGHT',title:'Séries > Posts isolados',body:`<strong>Identidade cultural vem da consistência.</strong><br><br>Posts isolados geram views. Séries geram audiência. A diferença é que uma série cria antecipação, hábito e comunidade.<br><br>A Shopee tem reach para fazer séries dominarem o FYP. O que falta é estrutura editorial.`,kpis:['Antecipação','Hábito semanal','Comunidade']},
+  i_comportamento:{tag:'🧠 INSIGHT',title:'Conteúdo de comportamento > produto',body:`<strong>Marcas líderes de social não mostram produtos. Mostram comportamentos.</strong><br><br>A Nike não mostra tênis. Mostra atletas que superam limites. A Shopee deveria mostrar o comportamento de quem descobre, economiza inteligente e vive o lifestyle que quer sem gastar absurdo.`,kpis:['Reposicionamento','Narrativa cultural','Brand leadership']},
+  ig_insight:{tag:'💡 INSTAGRAM',title:'Quem viraliza são os creators — não o perfil oficial',body:`<strong>Observado diretamente no @shopee_br.</strong><br><br>14.7M seguidores mas o conteúdo com mais engajamento vem de @camilasilvadarocha_, @giu.braaga, @brigidabriito e @jaquenacozinha usando "achadinhos do meu app".<br><br><strong>Estratégia:</strong> Amplificar creators com briefing de linguagem + boosting + repost estratégico no feed oficial.`,kpis:['Creators > Perfil oficial','Linguagem de descoberta','Amplificar, não recriar']},
+  map_au:{tag:'🇦🇺 AUSTRÁLIA',title:'Ephemeris — Influência e Branding Premium',body:`Agência australiana especializada em campanhas de influência e branding de alto nível. Projetos com posicionamento premium, creators curados e visão global de conteúdo.<br><br><strong>O que agrega:</strong> Visão de como marcas internacionais posicionam produtos premium com creators autênticos — metodologia aplicável ao posicionamento aspiracional da Shopee no Brasil.`,kpis:['Branding premium','Creator curation','Visão global']},
+  map_us:{tag:'🇺🇸 EUA',title:'AMG — NY e Miami · Projetos Fashion/Lifestyle',body:`Agência americana com projetos em NY e Miami para conteúdo fashion e lifestyle. Fashion trips, roteiros de conteúdo, criadores internacionais e produção aspiracional de alto nível.<br><br><strong>O que agrega:</strong> Experiência real com produção de conteúdo de luxo acessível para público americano — a mesma tensão que a Shopee explora no Brasil.`,kpis:['Fashion trips NY/Miami','Lifestyle branding','Conteúdo aspiracional']},
+  map_br:{tag:'🇧🇷 BRASIL',title:'The Avocado Agency — Creators e Campanhas',body:`Agência brasileira com foco em creators, campanhas digitais e posicionamento de marca. Experiência com o mercado local, comportamento do consumidor brasileiro e tendências nativas.<br><br><strong>O que agrega:</strong> Conhecimento profundo do creator economy brasileiro + capacidade de adaptar tendências globais para o contexto e linguagem do público Shopee.`,kpis:['Creator economy BR','Campanhas locais','Tendências nativas']},
+  pl1:{tag:'👠 PLAYLIST',title:'#ModaShopee — 20 posts',body:`Alta taxa de save. Usuários guardam para replicar looks. Sub-playlists por estética (boho, clean, Y2K, street) aumentariam saves em 3x. Formato "dupes de grife" como recorrente.`,kpis:['20 posts oficiais','Alta save rate','Aspiracional']},
+  pl2:{tag:'🤭 PLAYLIST',title:'Divertidos — 16 posts',body:`Maior taxa de viralização. POVs de humor com situações cotidianas. Formalizar como série semanal com tema fixo cria hábito e antecipação.`,kpis:['16 posts','Maior viral rate','Compartilhamentos']},
+  pl3:{tag:'🧡 PLAYLIST',title:'#ShopeeLovers — 14 posts',body:`Comunidade fidelizada. São os advogados da marca. Criar programa formal de reconhecimento amplificaria o UGC orgânico.`,kpis:['14 posts','UGC orgânico','Brand advocates']},
+  pl4:{tag:'🍳 PLAYLIST',title:'Receitinhas — 13 posts',body:`Crossover com culinária. Lifestyle forte — não vende produto, vende o lifestyle de quem cozinha bem. Integrar produtos com links diretos aumentaria conversão.`,kpis:['13 posts','Lifestyle content','Saves altos']},
+  pl5:{tag:'🧸 PLAYLIST',title:'Itens Kawaii — 15 posts',body:`Nicho com identidade estética forte. Alto replay rate — pessoas assistem de novo para ver detalhes. "Estação kawaii" no TikTok Shop seria um hit.`,kpis:['15 posts','Alto replay rate','Nicho fiel']},
+  vid1:{tag:'🥇 VÍDEO #1',title:'Animação 10.10 — 58M views',body:`O vídeo mais viral do canal. Animação criativa de produtos para o 10.10.<br><br><strong>Lição:</strong> Investir em formato premium nas datas numéricas (1.1, 2.2, 5.5, 10.10, 11.11) tem ROI 5-10x maior que conteúdo comum. Animação tem alto replay value.`,kpis:['58M views — recorde','Animação · Data 10.10','Replay value alto']},
+  vid2:{tag:'🥈 VÍDEO #2',title:'Collab Larissa Manoela — 56.8M views',body:`"Meu Mood na Black Friday" com Larissa Manoela.<br><br><strong>Lição:</strong> Afinidade real com o público vale mais que tamanho do seguidor. Celebridade com o mesmo público da Shopee multiplica o resultado.`,kpis:['56.8M views','Celebridade + Data sazonal','Afinidade > Alcance']},
+  vid3:{tag:'🥉 VÍDEO #3',title:'Produto / lifestyle — 52.2M views',body:`Lifestyle aspiracional com produtos integrados naturalmente.<br><br><strong>Lição:</strong> Conteúdo de lifestyle supera conteúdo de produto. Mostre a vida que o produto possibilita, não o produto em si.`,kpis:['52.2M views','Lifestyle > Produto','Identificação real']},
+  vid4:{tag:'4° VÍDEO',title:'Dica de economia 5.5 — 51.1M views',body:`Viralizou junto com morte de Paulo Gustavo, aumentando o volume de pessoas online.<br><br><strong>Lição:</strong> Timing é tudo. Monitoramento cultural em tempo real é diferencial competitivo real.`,kpis:['51.1M views','Timing cultural','Monitoramento em tempo real']},
+  vid5:{tag:'5° VÍDEO',title:'Casal com produtos Shopee — 50.4M views',body:`Casal em situações cotidianas com produtos integrados naturalmente.<br><br><strong>Lição:</strong> Personagens recorrentes criam continuidade. O público volta para ver "o que aconteceu com eles".`,kpis:['50.4M views','Personagem recorrente','Identificação universal']},
+  vid6:{tag:'6° VÍDEO',title:'Humor puro — 50M views',body:`Vídeo puramente cômico sem foco em produto.<br><br><strong>Insight crítico:</strong> Um dos mais virais da Shopee não vende nada. A audiência segue pelo entretenimento — a venda é consequência. 30-40% do conteúdo deve ser puro entretenimento.`,kpis:['50M views','Entretenimento puro','Sem produto = mais views']},
+  vid7:{tag:'7° VÍDEO',title:'Unboxing chegando — 49.7M views',body:`Suspense + revelação do pacote chegando em casa.<br><br><strong>Lição:</strong> Alto loop rate. O TikTok interpreta replay como qualidade e distribui mais. Priorizar produtos com apelo visual forte.`,kpis:['49.7M views','Alto loop rate','Identificação universal']},
+  vid8:{tag:'8° VÍDEO',title:'Cupom com "WFM" trending sound — 49.4M views',body:`Música "WFM" de RealestK estava em alta no TikTok na época.<br><br><strong>Lição:</strong> Monitorar trending sounds diariamente e publicar nas primeiras 24h. Essa é a janela onde o boost é maior.`,kpis:['49.4M views','Trending sound boost','Janela de 24h']},
+  vid9:{tag:'9° VÍDEO',title:'Personagem "URGENTE!" peruca roxa — 46.9M views',body:`Persona cômica anunciando o 2.2 com urgência exagerada e humor.<br><br><strong>Lição:</strong> Personas criam fandom. Comentários "cadê a peruca roxa?" mostram que a audiência se apropria. Personagens têm fandom.`,kpis:['46.9M views','Persona icônica','URGENTE! virou meme']},
+  vid10:{tag:'10° VÍDEO',title:'Cupons R$2MM — 42.8M views',body:`Promoção massiva com urgência e CTA claro.<br><br><strong>Lição:</strong> Quando o desconto é grande, o público compartilha para avisar amigos. Compartilhamento por utilidade — sem precisar de incentivo.`,kpis:['42.8M views','FOMO ativado','Compartilhamento por utilidade']},
+  igp1:{tag:'📸 POST IG',title:'Creator @camilasilvadarocha_ — Rodeio + Shopee',body:`"Achadinhos do meu app" — linguagem perfeita: possessivo (meu app), diminutivo afetivo, descoberta.<br><br><strong>Ação:</strong> Briefar todos os creators para usar essa linguagem. "Achadinhos do meu app" converte muito mais que "compre agora".`,kpis:['Linguagem de descoberta','Meu app = pertencimento','Alta conversão']},
+  igp2:{tag:'📸 POST IG',title:'Creator @giu.braaga — "Ok, agora eu quero TODOS!"',body:`CTA implícito que não parece CTA. Quando o creator expressa desejo genuíno, o público vai atrás por vontade própria.<br><br><strong>Ação:</strong> Briefar creators para expressar desejo, não indicar compra.`,kpis:['CTA implícito eficaz','Desejo > Recomendação','Autenticidade converte']},
+  igp3:{tag:'📸 POST IG',title:'Creator @brigidabriito — Review de óleo de cabelo',body:`1 benefício concreto. "O mais prático que você vai achar na vida" cria expectativa sem soar publicitário.<br><br><strong>Ação:</strong> Briefar creators para focar em 1 benefício específico por vídeo.`,kpis:['Review prática','Benefício > Produto','Alta conversão']},
+  igp4:{tag:'📸 POST IG',title:'Creator @jaquenacozinha — Lifestyle emocional',body:`Produtos em contexto emocional (amizade, alegria). Quando isso acontece, o desejo de compra é 3x maior. O público não compra o produto — compra a sensação.`,kpis:['Lifestyle emocional','Sensação > Produto','Brand affinity']},
+  pad1:{tag:'📐 PADRÃO #1',title:'Revelação de Preço — Gatilho dominante',body:`"Parece de grife mas é da Shopee" — espanto com qualidade-preço ativa surpresa (dopamina) e orgulho (vai mostrar para os amigos).<br><br><strong>Fórmula:</strong> Produto aspiracional → reveal de preço surpresa → reação genuína → CTA implícito.`,kpis:['96% dos virais','Surpresa + Orgulho','Compartilhamento orgânico']},
+  pad2:{tag:'📐 PADRÃO #2',title:'Curadoria com Listas — Alto save rate',body:`"Top 10 achados por menos de R$20" — usuário salva para usar depois como lista de compras. Cada save sinaliza valor ao algoritmo.<br><br>Curadoria por tema específico aumenta save rate.`,kpis:['89% dos virais','Alto save rate','Lista vira lista de compras']},
+  pad3:{tag:'📐 PADRÃO #3',title:'Persona Recorrente — Fandom',body:`"URGENTE!" peruca roxa (46.9M) é o melhor exemplo. Personas criam fandom — o público espera a volta do personagem.<br><br>Criar 1-2 personas fixas para momentos específicos (datas, promoções).`,kpis:['84% dos virais','Fandom de persona','Antecipação recorrente']},
+  pad4:{tag:'📐 PADRÃO #4',title:'Datas com Urgência — Calendário próprio',body:`1.1, 2.2, 5.5, 10.10, 11.11, Black Friday. FOMO real + algoritmo favorece engajamento concentrado.<br><br>Preparar conteúdo premium para cada data numérica com antecedência.`,kpis:['80% dos virais','FOMO ativado','Datas numéricas = pico']},
+  pad5:{tag:'📐 PADRÃO #5',title:'Collab Celebridade / Creator',body:`Larissa Manoela (56.8M) provou que afinidade com o público vale mais que tamanho do seguidor.<br><br>Mapear creators com alta afinidade de audiência com o público Shopee.`,kpis:['76% dos virais','Afinidade > Tamanho','ROI comprovado']},
+  pad6:{tag:'📐 PADRÃO #6',title:'Produtos Inusitados — Shareability máxima',body:`"Como isso existe?" — surpresa genuína gera compartilhamento automático. Série semanal dos produtos mais inusitados da Shopee com reação espontânea.`,kpis:['72% dos virais','Surpresa genuína','Shareability 4x maior']},
+  pad7:{tag:'📐 PADRÃO #7',title:'Lifestyle Aspiracional Acessível',body:`"Look completo por R$80" — aspiração + acessibilidade. Quem compra na Shopee não é pobre: é inteligente. Esse é o reposicionamento que o conteúdo deve reforçar.`,kpis:['68% dos virais','Aspiração + Acessibilidade','Reposicionamento']},
+  pad8:{tag:'📐 PADRÃO #8',title:'Música Viral — Boost de algoritmo',body:`"WFM" de RealestK (49.4M) provou que trending sounds aumentam distribuição orgânica. Monitorar e publicar nas primeiras 24h — janela de maior boost.`,kpis:['62% dos virais','Boost gratuito','Janela de 24h']},
+  mk1:{tag:'🎬 SÉRIE',title:'Internet Finds BR',body:`Semanal. Toda quinta. Os achados mais absurdos/impressionantes da Shopee na semana.<br><br>Gera antecipação, UGC (pessoas sugerem produtos) e agenda própria ("quem postar antes ganha").`,kpis:['Série semanal','UGC driver','Fidelização alta']},
+  mk2:{tag:'📷 REELS',title:'POV Aesthetic Haul',body:`Curadoria visual por estética específica. Não "comprei isso" mas "montei minha clean girl era por menos de R$300".<br><br>Pessoas salvam para replicar. Save rate altíssimo.`,kpis:['Save magnet','Awareness','Follows orgânicos']},
+  mk3:{tag:'🏠 COLLAB',title:'Creator Rooms',body:`Creator recebe budget Shopee para transformar um cômodo. Making of no TikTok, resultado no Instagram.<br><br>Ownership criativo → autenticidade → audiência confia → converte.`,kpis:['Lifetime content','Alto alcance','Lifestyle proof']},
+  mk4:{tag:'🌟 UGC',title:'Ninguém acredita que é Shopee',body:`Campanha onde usuários mostram o produto mais impressionante comprado na Shopee.<br><br>Post → amigo pede link → compra → posta → repete. Viral loop perfeito.`,kpis:['UGC orgânico','Viral loop','Prova social']},
+  mk5:{tag:'📡 LIVE',title:'Achado do Dia',body:`20h, 30 minutos. Creator âncora fixo. 1 produto revelado + contexto + preço reveal final.<br><br>Urgência real cria FOMO. Meta: 50k viewers por live em 60 dias.`,kpis:['Conversão direta','Hábito diário','FOMO real']},
+  tr1:{tag:'💰 TREND',title:'Quiet Luxury Acessível',body:`Estética de luxo discreto, minimalista, sem logos. "Quiet luxury na Shopee" — curadoria de produtos que parecem caros mas não são. Fit perfeito com a identidade da marca.`,kpis:['Trending agora','Fit perfeito Shopee','Alta afinidade']},
+  tr2:{tag:'📦 TREND',title:'Creator Unboxings — +240%',body:`+240% em volume. Audiência quer a reação, não o produto. Shopee tem vantagem natural — é plataforma de descoberta. Unboxing = descoberta ao vivo.`,kpis:['+240% crescimento','Alta retenção','Autenticidade']},
+  tr3:{tag:'🌸 TREND',title:'Nostalgia Anos 2000 / Y2K',body:`Acessórios Y2K, decoração retrô, fashion dos 2000. A Shopee tem tudo — só falta a narrativa. Creators 18-28 que vivem a nostalgia.`,kpis:['+180% crescimento','Nicho forte','Identidade clara']},
+  tr4:{tag:'✨ TREND',title:'Clean Girl Aesthetic',body:`Minimalismo de beleza e lifestyle. Haul clean girl: organização, skincare acessível, roupas minimalistas. Saves altíssimos nessa categoria.`,kpis:['+95% crescimento','Save magnet','Lifestyle']},
+  tr5:{tag:'🏡 TREND',title:'Home Office Glow Up',body:`Setups de trabalho estéticos. "Setup completo por menos de R$500 na Shopee". Desk, iluminação, organizadores, decoração. Timing: agora.`,kpis:['+120% crescimento','Alta conversão','Lifestyle']},
+  tr6:{tag:'🎮 TREND',title:'Gaming Lifestyle — +310%',body:`+310%. Gaming virou lifestyle mainstream. Acessórios gamer acessíveis, setup iluminado. Audiência 18-30 anos com alto investimento em tecnologia.`,kpis:['+310% explosivo','Audiência jovem','Alta conversão']},
+  tr7:{tag:'🌿 TREND',title:'Cottagecore Brasileiro',body:`Natureza + artesanal + aconchego. Plantas, tecidos naturais, utensílios vintage. Nicho crescente com identidade visual muito forte.`,kpis:['+75% crescimento','Nicho fiel','Identidade forte']},
+  tr8:{tag:'🏋️ TREND',title:'Fitness Lifestyle Low Cost',body:`Academia ficou cara. As pessoas buscam alternativas em casa. Shopee tem equipamentos com boa qualidade percebida. "Monte sua academia por R$400." Pico em janeiro e setembro.`,kpis:['Crescimento acelerado','Alta conversão','Sazonalidade']},
+  tr9:{tag:'📸 TREND',title:'Photo Dump — Saturando',body:`Ainda presente mas perdendo relevância de discovery. Usar como formato secundário para bastidores. Não como formato principal.<br><br>Substituir por POVs autênticos e séries narrativas.`,kpis:['Saturando','Usar com moderação','Substituir por POV']},
+  pb_q1:{tag:'🧠 PLAYBOOK',title:'Comportamento, não trends',body:`Acompanhar trends é copiar. Entender comportamento é saber POR QUE aquela trend existe, o que ela diz sobre o momento cultural, e como conectar à marca de forma autêntica.<br><br>Trends passam. Comportamentos evoluem. Quem entende comportamento cria o que dura.`,kpis:['Pensamento sistêmico','Durabilidade','Autenticidade']},
+  pb_q2:{tag:'🎭 PLAYBOOK',title:'Cultura > Views',body:`Views são métricas de vaidade isoladas. Comunidade é o ativo real.<br><br>Para a Shopee: não quero só aumentar views. Quero criar as pessoas que dizem "sou Shopee" como identidade.`,kpis:['Comunidade fiel','Brand identity','Long-term value']},
+  pb_q3:{tag:'⚡ PLAYBOOK',title:'Comportamento em tempo real',body:`Social media em 2025 não é sobre publicar conteúdo. É sobre estar presente no momento em que o comportamento acontece.<br><br>Isso exige estrutura, processo e tomada de decisão rápida. É o que eu construo.`,kpis:['Agilidade','Real-time response','Cultural presence']},
+  pb1:{tag:'🧠 COMPETÊNCIA',title:'Estratégia + Criatividade',body:`Não sou estrategista que terceiriza criação. Não sou criativo sem visão de resultado. Opero nos dois ao mesmo tempo.<br><br>Para a Shopee: conteúdo bom o suficiente para o FYP e estratégico o suficiente para converter.`,kpis:['Branding + Performance','Resultado real','Visão integrada']},
+  pb2:{tag:'⚡ COMPETÊNCIA',title:'Velocidade Cultural',body:`Trends têm janela de 3-10 dias. Quem entra no dia 1 capitaliza. Quem entra no dia 7 é esquecido.<br><br>Monitoramento diário + processo ágil de produção. Para a Shopee: a marca que entra cedo vira referência.`,kpis:['Timing perfeito','Antes da saturação','Vantagem competitiva']},
+  pb3:{tag:'👥 COMPETÊNCIA',title:'Creator Economy',body:`Macro para awareness, micro para credibilidade, nano para conversão, co-criadores para comunidade.<br><br>Um creator briefado errado perde autenticidade. Briefado certo entrega autenticidade + objetivo de marca.`,kpis:['Ecossistema de creators','Briefing eficaz','ROI de creator']},
+  pb4:{tag:'📊 COMPETÊNCIA',title:'Data Informed',body:`Dados respondem o passado. Intuição cultural responde o futuro. Preciso dos dois.<br><br>Dados me dizem o que funcionou. Observação cultural me diz por que funcionou. Essa combinação permite replicar de forma intencional.`,kpis:['Analytics + Intuição','Decisões baseadas','Replicação']},
+  pb5:{tag:'🎭 COMPETÊNCIA',title:'Identidade de Marca',body:`Reconhecimento é ver o logo e saber o que é. Identidade cultural é ver conteúdo sem logo e saber que é a Shopee.<br><br>Tom de voz que não varia. Estética coerente. Posicionamento cultural consistente.`,kpis:['Tom de voz único','Consistência visual','Posicionamento cultural']},
+  pb6:{tag:'🌐 COMPETÊNCIA',title:'Social Listening Real',body:`Listening não é monitorar menções. É entender o que o público quer antes de ele saber que quer.<br><br>Os comentários "isso existe?" nos vídeos de produtos absurdos? São a próxima série.`,kpis:['Escuta ativa','Insight de audiência','Conteúdo orientado']},
+};
+
+function openModal(id) {
+  const d = MD[id]; if(!d) return;
+  document.getElementById('mTag').textContent = d.tag;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mBody').innerHTML = d.body;
+  const k = document.getElementById('mKpis');
+  k.innerHTML = (d.kpis||[]).map(x=>`<span class="mkpi">${x}</span>`).join('');
+  document.getElementById('modalOv').classList.add('show');
+}
+function closeModal(e) {
+  if (!e || e.target===document.getElementById('modalOv') || e.currentTarget?.classList?.contains('modal-close')) {
+    document.getElementById('modalOv').classList.remove('show');
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
